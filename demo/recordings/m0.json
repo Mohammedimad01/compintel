@@ -1,0 +1,17 @@
+{
+  "recorded_at": "2026-11-28T14:17:13.333Z",
+  "runs": [
+    {
+      "label": "hosted API, low-cost tier · gemini-3.1-flash-lite",
+      "provider": "gemini",
+      "model": "gemini-3.1-flash-lite",
+      "score": 0.49333333333333335,
+      "mean_field_score": 0.8866666666666673,
+      "n": 300,
+      "cost_per_1k": 0.14342416666666674,
+      "p50_ms": 1434,
+      "p95_ms": 14527,
+      "where": "gemini API"
+    }
+  ]
+}
