@@ -1,6 +1,7 @@
 import { redirect } from "next/navigation";
 import { env } from "@/lib/env";
-import { DEMO_USER, getSessionUser, setDevSession } from "@/lib/auth/session";
+import { getSessionUser, setDevSession } from "@/lib/auth/session";
+import { resolveDemoUser } from "@/lib/services/orgs";
 import { supabaseServer } from "@/lib/supabase/server";
 import { Card, CardBody, Input, Label } from "@/components/ui";
 import { Submit } from "@/components/client";
@@ -17,7 +18,7 @@ async function magicLink(f: FormData) {
 async function devLogin() {
   "use server";
   if (!env.allowDevLogin) throw new Error("dev login disabled");
-  await setDevSession(DEMO_USER);
+  await setDevSession(await resolveDemoUser());
   redirect("/dashboard");
 }
 

@@ -15,6 +15,22 @@ export async function ensureUserAndOrg(userId: string, email: string) {
   return org!.id;
 }
 
+/**
+ * The shared demo user. On Supabase the auth schema is managed by Supabase, so create the user once in the
+ * dashboard (Authentication → Users → Add user → demo@compintel.dev); we then use that row. Locally we create it.
+ */
+export async function resolveDemoUser(email = "demo@compintel.dev", fallbackId = "00000000-0000-4000-8000-00000000d3a0") {
+  const sql = db();
+  const rows = await sql<{ id: string }[]>`select id from auth.users where lower(email) = lower(${email}) limit 1`;
+  if (rows[0]) return { id: rows[0].id, email };
+  try {
+    await sql`insert into auth.users (id, email) values (${fallbackId}, ${email})`;
+    return { id: fallbackId, email };
+  } catch {
+    throw new Error(`Demo user missing: in Supabase go to Authentication → Users → Add user and create ${email}`);
+  }
+}
+
 export async function createApiKey(orgId: string, name: string, actor: string, mode: "test" | "live" = "test") {
   const k = generateApiKey(mode);
   await db()`insert into api_keys (org_id, name, prefix, key_hash) values (${orgId}, ${name}, ${k.prefix}, ${k.hash})`;

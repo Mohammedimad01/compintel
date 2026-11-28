@@ -98,21 +98,46 @@ export function parseImport(text: string, format: "jsonl" | "csv") {
   return { rows: ok, errors };
 }
 
+/** Same as insertTrace for many rows: redaction + hashing in JS, one INSERT per 500 rows. */
+export async function insertTracesBulk(ts: NewTrace[]) {
+  const sql = db();
+  for (let i = 0; i < ts.length; i += 500) {
+    const rows = ts.slice(i, i + 500).map((t) => {
+      const cfg = RedactionConfig.parse(t.task.redaction ?? {});
+      const messages = redactMessages(t.messages, cfg);
+      const r = (x: string | null | undefined) => (x == null ? null : redactText(x, cfg));
+      return {
+        org_id: t.orgId, task_id: t.task.id, source: t.source, messages, output: r(t.output), provider: t.provider, model: t.model,
+        prompt_tokens: t.promptTokens ?? null, completion_tokens: t.completionTokens ?? null, latency_ms: t.latencyMs ?? null, cost_usd: t.costUsd ?? null,
+        status: t.status ?? "ok", input_hash: inputHash(messages), is_synthetic: t.isSynthetic ?? false, is_simulated: t.isSimulated ?? false,
+        corrected_output: r(t.correctedOutput), reference_output: r(t.referenceOutput),
+      };
+    });
+    await sql`insert into traces (org_id, task_id, source, messages, output, provider, model, prompt_tokens, completion_tokens, latency_ms, cost_usd,
+        status, input_hash, is_synthetic, is_simulated, corrected_output, reference_output)
+      select (x->>'org_id')::uuid, (x->>'task_id')::uuid, x->>'source', x->'messages', x->>'output', x->>'provider', x->>'model',
+        (x->>'prompt_tokens')::int, (x->>'completion_tokens')::int, (x->>'latency_ms')::int, (x->>'cost_usd')::numeric,
+        x->>'status', x->>'input_hash', (x->>'is_synthetic')::boolean, (x->>'is_simulated')::boolean, x->>'corrected_output', x->>'reference_output'
+      from jsonb_array_elements(${sql.json(rows as never)}) x`;
+  }
+  return ts.length;
+}
+
 export async function importTraces(orgId: string, task: Pick<Task, "id" | "redaction">, text: string, format: "jsonl" | "csv", opts: { synthetic?: boolean } = {}) {
   const { rows, errors } = parseImport(text, format);
-  let n = 0;
+  const batch: NewTrace[] = [];
   for (const r of rows) {
     const messages: ChatMessage[] = r.messages
       ? r.messages.filter((m) => m.role !== "assistant")
       : [...(r.system ? [{ role: "system" as const, content: r.system }] : []), { role: "user" as const, content: r.input! }];
     const output = r.output ?? r.messages?.find((m) => m.role === "assistant")?.content ?? null;
-    await insertTrace({
+    batch.push({
       orgId, task, source: "import", messages, output,
       provider: r.provider ?? null, model: r.model ?? null,
       promptTokens: r.prompt_tokens, completionTokens: r.completion_tokens, latencyMs: r.latency_ms, costUsd: r.cost_usd,
       referenceOutput: r.expected ?? null, isSynthetic: opts.synthetic ?? false,
     });
-    n++;
   }
+  const n = await insertTracesBulk(batch);
   return { imported: n, errors };
 }

@@ -12,9 +12,10 @@ async function main() {
   const { ensureUserAndOrg, createApiKey } = await import("../src/lib/services/orgs");
   const { DEMO_STEPS, resetDemo, runDemoStep } = await import("../src/lib/services/demo");
   const { drain } = await import("../src/lib/services/jobs");
-  const { DEMO_USER } = await import("../src/lib/auth/session");
+  const { resolveDemoUser } = await import("../src/lib/services/orgs");
   const { db } = await import("../src/lib/db");
-  const orgId = await ensureUserAndOrg(DEMO_USER.id, DEMO_USER.email);
+  const demo = await resolveDemoUser();
+  const orgId = await ensureUserAndOrg(demo.id, demo.email);
   if (process.argv.includes("--reset")) await resetDemo(orgId);
   const upTo = process.argv.find((a) => a.startsWith("--until="))?.split("=")[1];
   for (const s of DEMO_STEPS) {
