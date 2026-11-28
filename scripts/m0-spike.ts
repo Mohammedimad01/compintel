@@ -99,23 +99,38 @@ async function withRetry<T>(fn: () => Promise<T>): Promise<T> {
   }
 }
 
-async function runApi(provider: InferenceProvider, model: string, extra: Record<string, unknown> = {}): Promise<Output[]> {
+// Checkpointed: every answer is appended to `partialPath` as it arrives, and a re-run skips ids that already have
+// an output (failed ones are retried). Free-tier rate limits can make a full run take hours or span days.
+async function runApi(provider: InferenceProvider, model: string, partialPath: string, extra: Record<string, unknown> = {}): Promise<Output[]> {
   const conc = Number(process.env.M0_CONCURRENCY ?? 2);
-  const outs: Output[] = []; let i = 0;
+  const done = new Map<string, Output>();
+  if (fs.existsSync(partialPath)) {
+    for (const l of fs.readFileSync(partialPath, "utf8").split("\n")) {
+      if (!l.trim()) continue;
+      const o = JSON.parse(l) as Output;
+      if (o.output != null || !done.has(o.id)) done.set(o.id, o);
+    }
+  }
+  const todo = evalSet.filter((r) => done.get(r.id)?.output == null);
+  log(`  resume: ${evalSet.length - todo.length} already answered, ${todo.length} to go`);
+  let i = 0, n = 0;
   const worker = async () => {
-    while (i < evalSet.length) {
-      const rec = evalSet[i++]!;
+    while (i < todo.length) {
+      const rec = todo[i++]!;
+      let o: Output;
       try {
         const r = await withRetry(() => provider.chat({ model, messages: rec.messages, temperature: 0, extra }));
-        outs.push({ id: rec.id, output: r.content, latency_ms: r.latencyMs, prompt_tokens: r.promptTokens, completion_tokens: r.completionTokens });
+        o = { id: rec.id, output: r.content, latency_ms: r.latencyMs, prompt_tokens: r.promptTokens, completion_tokens: r.completionTokens };
       } catch (e) {
-        outs.push({ id: rec.id, output: null, latency_ms: null, prompt_tokens: 0, completion_tokens: 0, error: (e as Error).message.slice(0, 200) });
+        o = { id: rec.id, output: null, latency_ms: null, prompt_tokens: 0, completion_tokens: 0, error: (e as Error).message.slice(0, 200) };
       }
-      if (outs.length % 25 === 0) log(`  ${outs.length}/${evalSet.length}`);
+      done.set(rec.id, o);
+      fs.appendFileSync(partialPath, JSON.stringify(o) + "\n");
+      if (++n % 10 === 0) log(`  ${n}/${todo.length} this run (${[...done.values()].filter((x) => x.output != null).length}/${evalSet.length} answered)`);
     }
   };
   await Promise.all(Array.from({ length: conc }, worker));
-  return outs;
+  return evalSet.map((r) => done.get(r.id)!).filter(Boolean);
 }
 
 const keyFor = (p: string) => process.env[`${p.toUpperCase()}_API_KEY`] || (p === "gemini" ? "proxy-injected" : "");
@@ -136,10 +151,13 @@ async function cmdFrontier() {
   if (!base) throw new Error(`unknown provider ${prov}`);
   const provider = new OpenAICompatibleProvider(prov!, base, keyFor(prov!));
   log(`frontier ${spec}: ${evalSet.length} items, concurrency ${process.env.M0_CONCURRENCY ?? 2}`);
-  const outs = await runApi(provider, model);
+  fs.mkdirSync(REC, { recursive: true });
+  const outs = await runApi(provider, model, path.join(REC, `m0-outputs-frontier-${model.replace(/[^a-z0-9.-]/gi, "_")}.partial.jsonl`));
   fs.writeFileSync(path.join(REC, `m0-outputs-frontier.jsonl`), outs.map((o) => JSON.stringify(o)).join("\n") + "\n");
   const price = priceFor(prov!, model);
-  const r = grade("frontier", `frontier · ${model}`, prov!, model, `${prov} API`, outs, price, {
+  // Honest label: only a frontier-tier model is called "frontier". Flash-Lite is Google's low-cost tier.
+  const tier = /lite|mini|nano|haiku/i.test(model) ? "hosted API, low-cost tier" : "frontier";
+  const r = grade("frontier", `${tier} · ${model}`, prov!, model, `${prov} API`, outs, price, {
     cost: price ? `${price.verified ? "verified" : "UNVERIFIED"} list price ($${price.inputPer1M}/$${price.outputPer1M} per 1M in/out)${prov === "gemini" ? ", incl. billed thinking tokens; the run itself used the free tier" : ""}` : "no price on file",
     latency: "end-to-end API latency from this cloud session",
   });
@@ -186,7 +204,7 @@ async function cmdTogether() {
   t.endpoint ||= process.env.M0_ENDPOINT; save();
   if (!t.endpoint) { console.log(`Deploy: tg endpoints deploy "${String(t.model_ref?.model_object_name)}" --endpoint m0-triage, then M0_ENDPOINT=<slug>/m0-triage npm run m0 -- together`); return; }
   const t0 = Date.now();
-  const outs = await runApi(new OpenAICompatibleProvider("together-dedicated", BASE_URLS["together-dedicated"]!, tg), t.endpoint);
+  const outs = await runApi(new OpenAICompatibleProvider("together-dedicated", BASE_URLS["together-dedicated"]!, tg), t.endpoint, path.join(REC, "m0-outputs-owned-together.partial.jsonl"));
   const wall = (Date.now() - t0) / 1000;
   const r = grade("owned", `owned · LoRA ${BASE} (Together)`, "together-dedicated", t.endpoint, "Together dedicated H100", outs, null, { cost: `ESTIMATE: $${TOGETHER_H100.usdPerHour}/h × measured wall-clock`, latency: "end-to-end API latency" });
   r.cost_per_1k = (TOGETHER_H100.usdPerHour / 3600) * wall / r.n * 1000;
@@ -203,13 +221,14 @@ function cmdReport() {
   const f = state.runs.frontier, o = state.runs.owned, b = state.runs.base;
   const pr = (r: RunResult) => `${(100 * r.passed / r.n).toFixed(1)}% (${r.passed}/${r.n})`;
   const verdict = f && o
-    ? o.passed >= f.passed ? `**The core claim holds on this eval.** The owned model passes ${pr(o)} vs the frontier model's ${pr(f)}.`
-      : o.passed >= f.passed * 0.97 ? `**Close to parity.** The owned model passes ${pr(o)} vs the frontier model's ${pr(f)} (within 3%).`
-      : `**The core claim is NOT proven yet.** The owned model passes ${pr(o)} vs the frontier model's ${pr(f)}. Next levers: more epochs, a larger base (Qwen3-8B), more data, constrained JSON decoding.`
+    ? o.passed >= f.passed ? `**The core claim holds on this eval.** The owned model passes ${pr(o)} vs ${f.label} at ${pr(f)}.`
+      : o.passed >= f.passed * 0.97 ? `**Close to parity.** The owned model passes ${pr(o)} vs ${f.label} at ${pr(f)} (within 3%).`
+      : `**The core claim is NOT proven yet.** The owned model passes ${pr(o)} vs ${f.label} at ${pr(f)}. Next levers: more epochs, a larger base (Qwen3-8B), more data, constrained JSON decoding.`
     : "Incomplete: run the missing steps.";
   const meta = state.colab_meta as Record<string, unknown> | undefined;
-  const md = `# M0 results: frontier vs owned model (REAL runs)
-
+  const lowTier = f && !f.label.startsWith("frontier");
+  const md = `# M0 results: hosted API model vs owned model (REAL runs)
+${lowTier ? `\n> **Baseline caveat:** the API baseline is ${f!.model}, Google's low-cost tier, **not** a frontier model. The Gemini\n> frontier model's free tier allows 20 requests/day, too few for a 300-item eval. A frontier comparison needs a paid key.\n` : ""}
 Data: synthetic support tickets (seed 42). Eval = ${evalSet.length} items (20 dispute-pattern + standard),
 training = ${train.length} examples. **Eval items are never in training.** Grader: JSON schema + all six fields must
 match (amount ±0.01). One grader implementation scores every model.
