@@ -10,3 +10,6 @@ next-env.d.ts
 test-results
 playwright-report
 .vercel
+
+# in-progress M0 checkpoints (final outputs are committed)
+demo/recordings/*.partial.jsonl
