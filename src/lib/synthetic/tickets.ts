@@ -191,7 +191,8 @@ function makeRecord(r: Rng, i: number, split: SyntheticRecord["split"], pattern:
 
   const coreFn = pattern === "dispute" ? pick(r, DISPUTE) : pick(r, CORE[category]);
   const core = coreFn(ctx);
-  // if the core sentence refers to the default product text but no product chosen, that's still "not mentioned"
+  // the label must match the text: a product counts only if the sentence actually mentions it
+  if (product && !core.toLowerCase().includes(productText.toLowerCase())) product = null;
   if (!product && core.includes("the dashboard")) product = "web_app";
 
   const priority: TicketLabel["priority"] =

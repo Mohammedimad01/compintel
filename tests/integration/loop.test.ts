@@ -52,7 +52,8 @@ describe("own-your-intelligence loop (simulated providers)", () => {
     const imp = await importTraces(orgId, task, lines.join("\n"), "jsonl", { synthetic: true });
     expect(imp.imported).toBe(history.length);
 
-    const disputes = await db()<{ id: string }[]>`select id from traces where org_id = ${orgId} and source = 'import' and (messages::text ilike '%dispute%' or messages::text ilike '%chargeback%')`;
+    const disputes = await db()<{ id: string }[]>`select id from traces where org_id = ${orgId} and source = 'import' and exists (select 1 from jsonb_array_elements(messages) m where m->>'role' = 'user' and (m->>'content' ilike '%dispute%' or m->>'content' ilike '%chargeback%'))`;
+    expect(disputes.length).toBe(20);
     const es = await buildEvalSet(orgId, task.id, { name: "triage-eval-v1", size: 150, grader: GRADER, requireTraceIds: disputes.map((d) => d.id) });
     expect(es.n).toBe(150);
 
@@ -88,8 +89,8 @@ describe("own-your-intelligence loop (simulated providers)", () => {
     for (const rec of production) {
       await handleChatCompletion({ orgId, apiKeyPrefix: "oyi_test_x", taskSlug: TASK_SLUG, body: { model: "mock/frontier-sim", messages: rec.messages } });
     }
-    const [{ n }] = await db()<{ n: number }[]>`select count(*)::int n from traces where org_id = ${orgId} and model_version_id = ${mv!.id} and source = 'gateway'`;
-    expect(n).toBe(production.length);
+    const [cnt] = await db()<{ n: number }[]>`select count(*)::int n from traces where org_id = ${orgId} and model_version_id = ${mv!.id} and source = 'gateway'`;
+    expect(cnt!.n).toBe(production.length);
   });
 
   it("turns production failures into a better model behind the eval gate", async () => {

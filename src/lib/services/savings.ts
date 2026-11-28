@@ -17,8 +17,11 @@ export type TaskSavings = {
   /** Requests/month where dedicated hosting breaks even vs frontier (per_hour cost models only). */
   break_even_requests_per_month: number | null;
   quality: { owned: number | null; frontier: number | null; delta: number | null; eval_set_id: string | null };
+  /** PROJECTION: per-request averages from the window × a fixed volume. Labelled in the UI. */
+  projection: { volume: number; frontier_usd: number | null; owned_usd: number | null } | null;
   labels: string[];
 };
+export const PROJECTION_VOLUME = 1_000_000;
 
 export async function taskSavings(orgId: string, taskId: string): Promise<TaskSavings> {
   const sql = db();
@@ -57,7 +60,14 @@ export async function taskSavings(orgId: string, taskId: string): Promise<TaskSa
     select
       (select score from eval_runs where eval_set_id = ${task.primary_eval_set_id} and model_version_id = ${task.promoted_model_version_id} and status = 'succeeded' order by created_at desc limit 1)::float8 owned,
       (select score from eval_runs where eval_set_id = ${task.primary_eval_set_id} and provider = ${task.frontier_provider} and model = ${task.frontier_model} and model_version_id is null and status = 'succeeded' order by created_at desc limit 1)::float8 frontier`;
+  const ownedPerReq = owned && cm?.kind === "per_token" ? ownedPerToken / owned : null;
+  const projection = perReqFrontier == null ? null : {
+    volume: PROJECTION_VOLUME,
+    frontier_usd: perReqFrontier * PROJECTION_VOLUME,
+    owned_usd: cm?.kind === "per_hour" ? cm.usdPerHour * cm.replicas * HOURS_PER_MONTH : ownedPerReq != null ? ownedPerReq * PROJECTION_VOLUME : null,
+  };
   return {
+    projection,
     task: { id: task.id, slug: task.slug, name: task.name, routing_mode: task.routing_mode, frontier_provider: task.frontier_provider, frontier_model: task.frontier_model },
     window_days: 30, requests: rows.length, routed_owned: owned, routed_frontier: rows.length - owned, fallbacks,
     simulated_share: rows.length ? sim / rows.length : 0,

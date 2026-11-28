@@ -48,5 +48,5 @@ export function heuristicTriage(userContent: string, strength: "strong" | "weak"
   else if (has(t, ["dashboard", "website", "portal"])) product = "web_app";
   if (strong && category === "shipping") product = null;
 
-  return { category, priority, sentiment, product, order_id: extractOrder(userContent), amount: strong ? extractAmount(t) : null };
+  return { category, priority, sentiment, product, order_id: extractOrder(userContent), amount: strong ? extractAmount(ticketBody(userContent)) : null };
 }
