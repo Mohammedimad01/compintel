@@ -34,6 +34,10 @@ export async function migrate(url: string, { quiet = false } = {}) {
 }
 
 if (process.argv[1]?.endsWith("migrate.ts")) {
+  for (const line of fs.existsSync(".env") ? fs.readFileSync(".env", "utf8").split("\n") : []) {
+    const m = line.match(/^([A-Z0-9_]+)=(.*)$/);
+    if (m && process.env[m[1]!] === undefined) process.env[m[1]!] = m[2];
+  }
   const url = process.argv[2] ?? process.env.DATABASE_URL;
   if (!url) throw new Error("DATABASE_URL not set");
   migrate(url).then(() => console.log("migrations up to date"));

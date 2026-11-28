@@ -83,7 +83,7 @@ export default async function Demo() {
             <CardHeader title="Recorded real run (M0)" description={rec ? `Recorded ${rec.recorded_at}` : "Not recorded yet"} />
             {rec ? (
               <Table>
-                <thead><tr><Th>Model</Th><Th className="text-right">Score</Th><Th className="text-right">$/1k</Th><Th className="text-right">p50 / p95</Th></tr></thead>
+                <thead><tr><Th>Model</Th><Th className="text-right">Pass rate</Th><Th className="text-right">$/1k</Th><Th className="text-right">p50 / p95</Th></tr></thead>
                 <tbody>{rec.runs.map((r, i) => <tr key={i}><Td className="text-xs">{r.label}</Td><Td className="num text-right">{pct(r.score)}</Td><Td className="num text-right">{r.cost_per_1k == null ? "fixed" : usd(r.cost_per_1k, 3)}</Td><Td className="num text-right">{ms(r.p50_ms)} / {ms(r.p95_ms)}</Td></tr>)}</tbody>
               </Table>
             ) : (

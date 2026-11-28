@@ -16,7 +16,9 @@
     "db:migrate": "tsx scripts/migrate.ts",
     "seed": "tsx scripts/seed-demo.ts",
     "gen:synthetic": "tsx scripts/generate-synthetic.ts",
-    "m0": "tsx scripts/m0-spike.ts"
+    "m0": "tsx scripts/m0-spike.ts",
+    "worker": "tsx scripts/worker.ts",
+    "setup": "tsx scripts/setup.ts"
   },
   "dependencies": {
     "@supabase/ssr": "0.12.7",
