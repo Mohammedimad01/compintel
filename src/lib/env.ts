@@ -21,6 +21,7 @@ export const env = {
       anthropic: process.env.ANTHROPIC_API_KEY,
       together: process.env.TOGETHER_API_KEY,
       fireworks: process.env.FIREWORKS_API_KEY,
+      gemini: process.env.GEMINI_API_KEY,
     };
     return map[provider] || undefined;
   },

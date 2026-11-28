@@ -52,7 +52,7 @@ export async function revokeKeyAction(f: FormData) {
 
 export async function saveProviderKeyAction(f: FormData) {
   const c = await ctx();
-  const provider = z.enum(["openai", "anthropic", "together", "fireworks"]).parse(s(f, "provider"));
+  const provider = z.enum(["openai", "anthropic", "together", "fireworks", "gemini"]).parse(s(f, "provider"));
   const key = s(f, "key");
   if (key.length < 8) throw new Error("key too short");
   await saveProviderKey(c.orgId, provider, key, c.actor);

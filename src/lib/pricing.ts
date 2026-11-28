@@ -24,12 +24,17 @@ export type CostModel = TokenPrice | HourlyPrice;
 
 const OPENAI = "https://platform.openai.com/docs/pricing";
 const TOGETHER = "https://www.together.ai/pricing";
+const GEMINI = "https://ai.google.dev/gemini-api/docs/pricing";
 
 export const PRICES: Record<string, TokenPrice> = {
   // Frontier (OpenAI). UNVERIFIED from this environment, confirm before quoting externally.
   "openai/gpt-5": { kind: "per_token", inputPer1M: 1.25, outputPer1M: 10, source: OPENAI, verified: false, checked: "2026-11-28" },
   "openai/gpt-5-mini": { kind: "per_token", inputPer1M: 0.25, outputPer1M: 2, source: OPENAI, verified: false, checked: "2026-11-28" },
   "openai/gpt-4.1-mini": { kind: "per_token", inputPer1M: 0.4, outputPer1M: 1.6, source: OPENAI, verified: false, checked: "2026-11-28" },
+  // Gemini paid-tier standard prices (verified 2026-11-28). The free tier costs $0 but is rate-limited and
+  // may be used by Google to improve products; we cost runs at the paid price a business would pay.
+  "gemini/gemini-4-hydrogen": { kind: "per_token", inputPer1M: 1.5, outputPer1M: 7.5, source: GEMINI, verified: true, checked: "2026-11-28" },
+  "gemini/gemini-3.1-flash-lite": { kind: "per_token", inputPer1M: 0.25, outputPer1M: 1.5, source: GEMINI, verified: true, checked: "2026-11-28" },
   // Together serverless (verified 2026-11-28)
   "together/Qwen/Qwen3.5-9B": { kind: "per_token", inputPer1M: 0.17, outputPer1M: 0.25, source: TOGETHER, verified: true, checked: "2026-11-28" },
   "together/openai/gpt-oss-120b": { kind: "per_token", inputPer1M: 0.15, outputPer1M: 0.6, source: TOGETHER, verified: true, checked: "2026-11-28" },

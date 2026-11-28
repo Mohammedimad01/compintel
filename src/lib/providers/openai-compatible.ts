@@ -40,11 +40,11 @@ export class OpenAICompatibleProvider implements InferenceProvider {
     const res = await this.post(req, false, signal);
     const json = (await res.json()) as {
       choices?: { message?: { content?: string | null }; finish_reason?: string }[];
-      usage?: { prompt_tokens?: number; completion_tokens?: number };
+      usage?: { prompt_tokens?: number; completion_tokens?: number; total_tokens?: number };
     };
     const latencyMs = Math.round(performance.now() - t0);
     const content = json.choices?.[0]?.message?.content ?? "";
-    const pt = json.usage?.prompt_tokens, ct = json.usage?.completion_tokens;
+    const pt = json.usage?.prompt_tokens, ct = billableCompletion(json.usage);
     return {
       content,
       promptTokens: pt ?? estimateTokens(req.messages.map((m) => m.content).join("\n")),
@@ -76,12 +76,12 @@ export class OpenAICompatibleProvider implements InferenceProvider {
         try {
           const j = JSON.parse(data) as {
             choices?: { delta?: { content?: string | null }; finish_reason?: string | null }[];
-            usage?: { prompt_tokens?: number; completion_tokens?: number } | null;
+            usage?: { prompt_tokens?: number; completion_tokens?: number; total_tokens?: number } | null;
           };
           const d = j.choices?.[0]?.delta?.content;
           if (d) { content += d; yield d; }
           if (j.choices?.[0]?.finish_reason) finish = j.choices[0].finish_reason ?? undefined;
-          if (j.usage) { pt = j.usage.prompt_tokens ?? pt; ct = j.usage.completion_tokens ?? ct; }
+          if (j.usage) { pt = j.usage.prompt_tokens ?? pt; ct = billableCompletion(j.usage) ?? ct; }
         } catch { /* ignore keep-alives / partial lines */ }
       }
     }
@@ -96,10 +96,22 @@ export class OpenAICompatibleProvider implements InferenceProvider {
   }
 }
 
+/**
+ * Billable output tokens. Some providers (verified for Gemini, 2026-11-28) bill hidden "thinking" tokens
+ * but leave them out of completion_tokens; total_tokens includes them. So output = total − prompt when larger.
+ */
+export function billableCompletion(u?: { prompt_tokens?: number; completion_tokens?: number; total_tokens?: number } | null) {
+  if (!u || u.completion_tokens === undefined) return undefined;
+  if (u.total_tokens !== undefined && u.prompt_tokens !== undefined) return Math.max(u.completion_tokens, u.total_tokens - u.prompt_tokens);
+  return u.completion_tokens;
+}
+
 export const BASE_URLS: Record<string, string> = {
   openai: "https://api.openai.com/v1",
   together: "https://api.together.ai/v1",
   // Fine-tuned models on dedicated endpoints (docs.together.ai/docs/fine-tuning/deployment)
   "together-dedicated": "https://api-inference.together.ai/v1",
   fireworks: "https://api.fireworks.ai/inference/v1",
+  // Gemini OpenAI-compatible endpoint (ai.google.dev/gemini-api/docs/openai, verified 2026-11-28)
+  gemini: "https://generativelanguage.googleapis.com/v1beta/openai",
 };

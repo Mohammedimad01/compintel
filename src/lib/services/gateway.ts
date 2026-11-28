@@ -38,7 +38,7 @@ export async function authenticateApiKey(authorization: string | null) {
   return rows[0] ?? null;
 }
 
-const KNOWN_PROVIDERS = ["openai", "together", "fireworks", "mock"];
+const KNOWN_PROVIDERS = ["openai", "together", "fireworks", "gemini", "mock"];
 /** "gpt-5-mini" → openai; "together/Qwen/Qwen3.5-9B" → together; "mock/frontier-sim" → mock. */
 export function parseModel(model: string): { provider: string; model: string } {
   const i = model.indexOf("/");

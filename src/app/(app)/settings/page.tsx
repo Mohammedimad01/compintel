@@ -16,7 +16,7 @@ export default async function Settings() {
     keys: await tx<{ id: string; name: string; prefix: string; created_at: Date; last_used_at: Date | null; revoked_at: Date | null }[]>`select id, name, prefix, created_at, last_used_at, revoked_at from api_keys order by created_at desc`,
     creds: await tx<{ provider: string; created_at: Date }[]>`select provider, created_at from provider_credentials order by provider`,
   }));
-  const platform = ["openai", "anthropic", "together", "fireworks"].filter((p) => env.providerKey(p));
+  const platform = ["openai", "anthropic", "together", "fireworks", "gemini"].filter((p) => env.providerKey(p));
   return (
     <>
       <PageHeader title="Settings & keys" />
@@ -39,7 +39,7 @@ export default async function Settings() {
           <CardHeader title="Model provider keys (bring your own)" description="Encrypted at rest with AES-256-GCM. Never shown again, never logged." />
           <CardBody className="space-y-4">
             <form action={saveProviderKeyAction} className="flex flex-wrap items-end gap-2">
-              <div><Label>Provider</Label><Select name="provider"><option>openai</option><option>together</option><option>anthropic</option><option>fireworks</option></Select></div>
+              <div><Label>Provider</Label><Select name="provider"><option>openai</option><option>together</option><option>anthropic</option><option>fireworks</option><option>gemini</option></Select></div>
               <div className="min-w-56 flex-1"><Label>API key</Label><Input name="key" type="password" autoComplete="off" required /></div>
               <Submit>Save</Submit>
             </form>
