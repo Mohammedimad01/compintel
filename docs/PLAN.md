@@ -5,6 +5,17 @@
 
 Status: **approved to build** (founder instruction 2026-11-28: "start building, build quickly, deadline tonight").
 
+## Progress (2026-11-28)
+
+| Milestone | State |
+|---|---|
+| M0 | Script + data + graders built and tested offline. **Real run blocked on API keys** (see M0_RESULTS.md). |
+| M1 | Done: migrations + RLS (isolation tests), auth (magic link + dev login), orgs, hashed API keys, provider interfaces, streaming gateway with capture + redaction |
+| M2 | Done: eval sets, 5 graders, chunked eval runs, comparison view |
+| M3 | Done: dataset builder + leakage check, fine-tune jobs (cron/UI ticks), registry, promotion, 3 routing policies |
+| M4 | Done: feedback API, failure inbox, retrain → gate → promote, re-run on new base, export + model card, savings |
+| M5 | Seed, offline mode, demo script, pitch summary, scale plan, CI: done. **Vercel + Supabase deploy: needs your projects/credentials.** |
+
 ## 1. Product loop (each feature maps to one of YC's four jobs)
 
 | Job | Module | What ships in the MVP |
