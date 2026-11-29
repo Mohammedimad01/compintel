@@ -1,0 +1,24 @@
+const { chromium } = require("playwright");
+const base = process.env.BASE_URL || "http://localhost:3210", out = process.argv[2] || require("path").join(__dirname, "shots");
+(async () => {
+  const b = await chromium.launch();
+  const p = await b.newPage({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1.5 });
+  await p.goto(base + "/login"); await p.getByRole("button", { name: "Continue as demo user" }).click(); await p.waitForURL(/dashboard/);
+  await p.evaluate(() => { localStorage.setItem("theme", "light"); });
+  const shot = async (name, path) => { if (path) await p.goto(base + path); await p.waitForTimeout(700); await p.evaluate(() => window.scrollTo(0, 0)); await p.screenshot({ path: `${out}/${name}.png` }); console.log("shot", name); };
+  const settle = async () => { for (let i = 0; i < 40; i++) { await p.waitForTimeout(1500); await p.reload(); if (!(await p.getByText(/job(s)? running/).count())) return; } };
+  await p.goto(base + "/demo"); p.once("dialog", (d) => d.accept()); await p.getByRole("button", { name: "Reset demo" }).click(); await p.waitForTimeout(3000); await p.reload();
+  await shot("00-demo-fresh");
+  const run = async (step) => { await p.goto(base + "/demo"); const card = p.locator("div.rounded-xl", { hasText: step }).first(); await card.getByRole("button", { name: /^Run/ }).click(); await card.getByText("✓").waitFor({ timeout: 120000 }); await settle(); };
+  await run("1 · Capture"); await shot("01-demo-captured", "/demo"); await shot("02-traces", "/traces");
+  const t = p.locator("a[href^='/traces/']").first(); await t.click(); await p.waitForLoadState("networkidle"); await shot("03-trace");
+  await run("2 · Evaluate"); await shot("04-evals", "/evals");
+  const e = p.locator("a[href^='/evals/']").first(); await e.click(); await p.waitForLoadState("networkidle"); await shot("05-evalset");
+  await run("3 · Train"); await shot("06-demo-trained", "/demo"); await shot("07-models-v1", "/models");
+  await run("4 · Promote & route"); await shot("08-dashboard", "/dashboard");
+  await run("5 · Failures → corrections"); await shot("09-inbox", "/inbox");
+  await run("6 · Retrain → gate → promote"); await shot("10-models-v2", "/models");
+  const v2 = p.locator("a[href^='/models/']", { hasText: "support-triage-v2" }).first(); await v2.click(); await p.waitForLoadState("networkidle"); await shot("11-model-v2");
+  await run("7 · Carry forward"); await shot("12-demo-done", "/demo"); await shot("13-savings", "/savings");
+  await b.close();
+})().catch((e) => { console.error("FAIL", e.message); process.exit(1); });

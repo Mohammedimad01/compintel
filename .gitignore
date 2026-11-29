@@ -13,3 +13,7 @@ playwright-report
 
 # in-progress M0 checkpoints (final outputs are committed)
 demo/recordings/*.partial.jsonl
+
+# rendered video output (large binaries)
+demo/video/*.mp4
+demo/video/still-*.png
