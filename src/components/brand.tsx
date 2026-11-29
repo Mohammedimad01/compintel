@@ -1,24 +1,39 @@
 import { cn } from "@/lib/utils";
 
-/** The Compintel mark: a closed loop around an owned core. Same geometry as app/icon.svg. */
-export function Mark({ className }: { className?: string }) {
+/**
+ * Brand marks from the founder-supplied artwork, stored as alpha masks in public/brand/ and filled with the
+ * current text colour, so the same asset works in light and dark themes (shading of the fold is preserved).
+ */
+const LOGO_RATIO = 1160 / 197;
+const MARK_RATIO = 162 / 170;
+
+export function Logo({ className, height = 22 }: { className?: string; height?: number }) {
   return (
-    <svg viewBox="0 0 32 32" aria-hidden className={cn("h-7 w-7 shrink-0", className)}>
-      <rect width="32" height="32" rx="8" fill="var(--color-accent)" />
-      <circle cx="16" cy="16" r="8.5" fill="none" stroke="var(--color-on-accent)" strokeWidth="3" />
-      <circle cx="16" cy="16" r="3" fill="var(--color-on-accent)" />
-    </svg>
+    <span
+      role="img"
+      aria-label="Compintel"
+      className={cn("brand-mask inline-block shrink-0 text-[var(--color-ink)]", className)}
+      style={{ height, width: Math.round(height * LOGO_RATIO), maskImage: "url(/brand/logo-mask.png)", WebkitMaskImage: "url(/brand/logo-mask.png)" }}
+    />
   );
 }
 
-export function Wordmark({ className, sub }: { className?: string; sub?: boolean }) {
+export function Mark({ className, size = 24 }: { className?: string; size?: number }) {
   return (
-    <span className={cn("flex items-center gap-2.5", className)}>
-      <Mark />
-      <span className="leading-tight">
-        <span className="block text-[15px] font-semibold tracking-tight">Compintel</span>
-        {sub && <span className="block text-xs text-[var(--color-muted)]">Own your intelligence</span>}
-      </span>
+    <span
+      aria-hidden
+      className={cn("brand-mask inline-block shrink-0 text-[var(--color-ink)]", className)}
+      style={{ height: size, width: Math.round(size * MARK_RATIO), maskImage: "url(/brand/mark-mask.png)", WebkitMaskImage: "url(/brand/mark-mask.png)" }}
+    />
+  );
+}
+
+/** Logo with an optional one-line descriptor underneath (used in the app sidebar). */
+export function Wordmark({ className, sub, height = 22 }: { className?: string; sub?: boolean; height?: number }) {
+  return (
+    <span className={cn("inline-flex flex-col gap-1.5", className)}>
+      <Logo height={height} />
+      {sub && <span className="text-xs text-[var(--color-muted)]">Own your intelligence</span>}
     </span>
   );
 }

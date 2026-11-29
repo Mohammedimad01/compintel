@@ -1,5 +1,5 @@
 /**
- * Founder details for the landing page and the YC answers. Left empty on purpose: these must come from the
+ * Founder details for the landing page. Left empty on purpose: these must come from the
  * founder, never be invented. Fill in and redeploy; empty entries are not rendered.
  */
 export type Founder = { name: string; role: string; bio: string; link?: string };
