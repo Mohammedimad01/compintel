@@ -1,7 +1,7 @@
 import { redirect } from "next/navigation";
 import { env } from "@/lib/env";
-import { getSessionUser, setDevSession } from "@/lib/auth/session";
-import { resolveDemoUser } from "@/lib/services/orgs";
+import { getSessionUser } from "@/lib/auth/session";
+import { demoLogin } from "@/lib/auth/demo-login";
 import { supabaseServer } from "@/lib/supabase/server";
 import { Card, CardBody, Input, Label } from "@/components/ui";
 import { Submit } from "@/components/client";
@@ -13,13 +13,6 @@ async function magicLink(f: FormData) {
   const sb = await supabaseServer();
   await sb.auth.signInWithOtp({ email, options: { emailRedirectTo: `${env.appUrl}/auth/callback` } });
   redirect("/login?sent=1");
-}
-
-async function devLogin() {
-  "use server";
-  if (!env.allowDevLogin) throw new Error("dev login disabled");
-  await setDevSession(await resolveDemoUser());
-  redirect("/dashboard");
 }
 
 export default async function Login({ searchParams }: { searchParams: Promise<{ sent?: string }> }) {
@@ -48,7 +41,8 @@ export default async function Login({ searchParams }: { searchParams: Promise<{ 
             </form>
           )}
           {env.allowDevLogin && (
-            <form action={devLogin} className="space-y-2">
+            <form action={demoLogin} className="space-y-2">
+              <input type="hidden" name="next" value="/dashboard" />
               <Submit variant={env.supabaseAuthEnabled ? "outline" : "default"} className="w-full">Continue as demo user</Submit>
               <p className="text-xs text-[var(--color-muted)]">Dev/demo login (ALLOW_DEV_LOGIN=true). Uses a shared demo organisation.</p>
             </form>

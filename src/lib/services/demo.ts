@@ -1,3 +1,4 @@
+import m0Recording from "../../../demo/recordings/m0.json";
 /**
  * Demo orchestration: runs the investor-demo story against the real services.
  * Data is SYNTHETIC (src/lib/synthetic/tickets.ts). Providers are SIMULATED unless DEMO_LIVE=true.
@@ -142,8 +143,8 @@ export async function runDemoStep(orgId: string, step: DemoStep, actor: string):
 }
 
 /** Recorded real results from `npm run m0` (demo/recordings/m0.json), shown in offline mode. */
-export function loadRecordings(): { recorded_at: string; runs: { label: string; provider: string; model: string; score: number; n: number; cost_per_1k: number | null; p50_ms: number | null; p95_ms: number | null }[] } | null {
-  const f = path.join(process.cwd(), "demo", "recordings", "m0.json");
-  if (!fs.existsSync(f)) return null;
-  try { return JSON.parse(fs.readFileSync(f, "utf8")); } catch { return null; }
+/** Recorded real M0 run. Imported statically so it is bundled into the serverless function on Vercel. */
+export function loadRecordings(): M0Recording | null {
+  return m0Recording.runs?.length ? (m0Recording as M0Recording) : null;
 }
+export type M0Recording = { recorded_at: string; runs: { label: string; provider: string; model: string; score: number; mean_field_score?: number; n: number; cost_per_1k: number | null; p50_ms: number | null; p95_ms: number | null; where?: string }[] };
