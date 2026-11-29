@@ -71,10 +71,17 @@ function goldByHash(task: Task) {
 }
 
 async function finishReadyJobs(orgId: string, budgetMs: number) {
+  // Work through this org's runnable jobs ourselves. Jobs can also be locked by a concurrent tick (the
+  // browser's job ticker), so "nothing to claim" is not "done": wait until no runnable job is left, or the
+  // budget runs out. Jobs scheduled for later (real fine-tunes polling a provider) are left alone.
   const deadline = Date.now() + budgetMs;
   while (Date.now() < deadline) {
     const r = await tick({ orgId, budgetMs: Math.max(1_000, deadline - Date.now()) });
-    if (!r.length) return;
+    if (r.length) continue;
+    const [row] = await db()<{ n: number }[]>`
+      select count(*)::int n from jobs where org_id = ${orgId} and status in ('queued','running') and run_after <= now()`;
+    if (!row || row.n === 0) return;
+    await new Promise((res) => setTimeout(res, 500));
   }
 }
 
