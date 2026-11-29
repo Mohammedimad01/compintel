@@ -13,8 +13,10 @@ time). Each request then goes to the cheapest model that clears your quality bar
 
 **Status:** MVP. The full loop runs end to end with **simulated providers** (offline, labelled SIMULATED
 everywhere) and has real adapters for OpenAI-compatible inference and Together AI fine-tuning, built against
-the docs as of 2026-11-28 (see [docs/DECISIONS.md](docs/DECISIONS.md)). **The real-model proof (M0) has not been
-run yet: it needs API keys.** See [docs/M0_RESULTS.md](docs/M0_RESULTS.md) once `npm run m0` has run.
+the docs as of 2026-11-28 (see [docs/DECISIONS.md](docs/DECISIONS.md)). **Real-model proof (M0), zero budget:** on 300
+held-out synthetic tickets a LoRA fine-tune of Qwen3-4B (free Colab T4) passes 99.0% vs 49.3% for Gemini 3.1
+Flash-Lite (a low-cost hosted model, not frontier). Synthetic data makes this a best case; see
+[docs/M0_RESULTS.md](docs/M0_RESULTS.md).
 
 ## Zero to captured traces in 5 minutes
 

@@ -46,7 +46,9 @@ if not torch.cuda.is_available() and not a.cpu_test:
 cuda = torch.cuda.is_available() and not a.cpu_test
 dev = "cuda" if cuda else "cpu"
 if a.dtype == "auto":
-    dtype = (torch.bfloat16 if torch.cuda.is_bf16_supported() else torch.float16) if cuda else torch.float32
+    # native bf16 needs compute capability >= 8.0 (A100/L4/H100). A T4 (7.5) may *report* bf16 support but emulates
+    # it slowly (a 2-epoch run took 2.5 h), so use fp16 + GradScaler there.
+    dtype = (torch.bfloat16 if torch.cuda.get_device_capability(0)[0] >= 8 else torch.float16) if cuda else torch.float32
 else:
     dtype = getattr(torch, a.dtype)
 use_scaler = cuda and dtype == torch.float16

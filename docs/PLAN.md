@@ -9,7 +9,7 @@ Status: **approved to build** (founder instruction 2026-11-28: "start building, 
 
 | Milestone | State |
 |---|---|
-| M0 | Script + data + graders built and tested offline. **Real run blocked on API keys** (see M0_RESULTS.md). |
+| M0 | **Done (2026-11-29), zero budget:** Gemini 3.1 Flash-Lite 49.3% vs owned Qwen3-4B LoRA 99.0% (untuned 19.3%) on 300 held-out synthetic tickets; see M0_RESULTS.md for caveats. Frontier-tier comparison and the Together path still need paid keys. |
 | M1 | Done: migrations + RLS (isolation tests), auth (magic link + dev login), orgs, hashed API keys, provider interfaces, streaming gateway with capture + redaction |
 | M2 | Done: eval sets, 5 graders, chunked eval runs, comparison view |
 | M3 | Done: dataset builder + leakage check, fine-tune jobs (cron/UI ticks), registry, promotion, 3 routing policies |

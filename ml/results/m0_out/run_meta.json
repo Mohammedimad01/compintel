@@ -1,0 +1,48 @@
+{
+  "model": "Qwen/Qwen3-4B-Instruct-2507",
+  "device": "cuda",
+  "dtype": "torch.bfloat16",
+  "gpu": "Tesla T4",
+  "torch": "2.14.1+cu130",
+  "transformers": "5.24.1",
+  "peft": "0.22.0",
+  "hyperparams": {
+    "model": "Qwen/Qwen3-4B-Instruct-2507",
+    "epochs": 2.0,
+    "lr": 0.0002,
+    "lora_r": 16,
+    "batch": 4,
+    "grad_accum": 4,
+    "max_len": 768,
+    "gen_batch": 16,
+    "max_new_tokens": 160,
+    "limit_train": 0,
+    "limit_eval": 0,
+    "eval_base": true,
+    "dtype": "auto",
+    "cpu_test": false,
+    "seed": 42
+  },
+  "n_train": 1200,
+  "n_eval": 300,
+  "cpu_test": false,
+  "base_generation": {
+    "items": 300,
+    "wall_s": 559.75,
+    "items_per_s": 0.536,
+    "gen_tokens_per_s": 26.2,
+    "gen_batch": 16
+  },
+  "train_s": 9191.2,
+  "optimizer_steps": 150,
+  "loss_first": 1.0843,
+  "loss_last10": 0.0001,
+  "peak_mem_gb": 11.38,
+  "owned_generation": {
+    "items": 300,
+    "wall_s": 486.56,
+    "items_per_s": 0.617,
+    "gen_tokens_per_s": 19.2,
+    "gen_batch": 16
+  }
+}

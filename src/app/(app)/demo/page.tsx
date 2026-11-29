@@ -71,7 +71,7 @@ export default async function Demo() {
                     <Td className="text-xs">{r.label}{r.model_version_id === task?.promoted_model_version_id && r.model_version_id && <Badge tone="accent" className="ml-1">promoted</Badge>}{r.status !== "succeeded" && <Badge className="ml-1">{r.status}</Badge>}</Td>
                     <Td className="num text-right font-semibold">{r.n_total ? pct(r.n_passed / r.n_total) : "–"}</Td>
                     <Td className="num text-right">{pct(r.score)}</Td>
-                    <Td className="num whitespace-nowrap text-right">{r.cost_per_1k == null ? "fixed" : usd(r.cost_per_1k, 3)}</Td>
+                    <Td className="num whitespace-nowrap text-right">{r.cost_per_1k == null ? "self-hosted" : usd(r.cost_per_1k, 3)}</Td>
                   </tr>
                 ))}
                 {!runs.length && <tr><Td colSpan={4} className="text-[var(--color-muted)]">Run steps 1–2.</Td></tr>}
@@ -84,8 +84,14 @@ export default async function Demo() {
             {rec ? (
               <Table>
                 <thead><tr><Th>Model</Th><Th className="text-right">Pass rate</Th><Th className="text-right">$/1k</Th><Th className="text-right">p50 / p95</Th></tr></thead>
-                <tbody>{rec.runs.map((r, i) => <tr key={i}><Td className="text-xs">{r.label}</Td><Td className="num text-right">{pct(r.score)}</Td><Td className="num text-right">{r.cost_per_1k == null ? "fixed" : usd(r.cost_per_1k, 3)}</Td><Td className="num text-right">{ms(r.p50_ms)} / {ms(r.p95_ms)}</Td></tr>)}</tbody>
+                <tbody>{rec.runs.map((r, i) => <tr key={i}><Td className="text-xs">{r.label}</Td><Td className="num text-right">{pct(r.score)}</Td><Td className="num text-right">{r.cost_per_1k == null ? "self-hosted" : usd(r.cost_per_1k, 3)}</Td><Td className="num text-right">{ms(r.p50_ms)} / {ms(r.p95_ms)}</Td></tr>)}</tbody>
               </Table>
+            ) : null}
+            {rec ? (
+              <CardBody className="space-y-1 text-xs text-[var(--color-muted)]">
+                <p>Real models, real runs, 300 held-out synthetic tickets, one grader. Train and eval come from the same synthetic generator, so the owned model&apos;s score is a best case; real tickets will score lower.</p>
+                <p>Flash-Lite is Google&apos;s low-cost tier, not a frontier model. Self-hosted latency is batch-of-16 wall time on a free T4, not comparable to an API round-trip. Details: docs/M0_RESULTS.md.</p>
+              </CardBody>
             ) : (
               <CardBody className="text-sm text-[var(--color-muted)]">Run <code>npm run m0</code> with TOGETHER_API_KEY and OPENAI_API_KEY to record the real frontier vs fine-tuned comparison. It appears here and in offline mode.</CardBody>
             )}

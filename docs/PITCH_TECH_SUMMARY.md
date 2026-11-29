@@ -34,11 +34,22 @@ flowchart LR
 | Real | Simulated / pending |
 |---|---|
 | Gateway (streaming), routing, fallback, redaction, traces, RLS multi-tenancy, eval engine and graders, dataset builder + leakage check, job runner, eval gate, registry, export path, savings math | **Model quality numbers in the demo** come from offline stand-ins (a rule-based "frontier" and a Naive Bayes "fine-tune"), labelled SIMULATED. Ticket data is synthetic. |
-| Together AI fine-tuning adapter (upload, create, poll, download) and OpenAI-compatible inference, written against the docs as of 2026-11-28 | **M0, the real frontier-vs-fine-tune run, is not run yet: it needs API keys.** `npm run m0` produces it. |
+| Together AI fine-tuning adapter (upload, create, poll, download) and OpenAI-compatible inference, written against the docs as of 2026-11-28 | Together path not run (no key). |
+| **M0 real run (2026-11-29):** Gemini 3.1 Flash-Lite via API, and a LoRA fine-tune of Qwen3-4B-Instruct-2507 on a free Colab T4, both graded by the same TypeScript grader | Frontier-tier model not compared yet (free tier: 20 req/day, D26). Ticket data is synthetic. |
 
 ## Measured results
 
-- **Real providers:** pending M0 (`docs/M0_RESULTS.md`). No real model-quality or cost claim is made until it runs.
+- **Real models, M0** (`docs/M0_RESULTS.md`), 300 held-out synthetic tickets, all six fields must be right:
+
+  | Model | Pass rate | Dispute slice (20) | Cost / 1k |
+  |---|---|---|---|
+  | Gemini 3.1 Flash-Lite (hosted API, low-cost tier, **not** frontier) | 49.3% | 6/20 | $0.14 (paid list price) |
+  | Qwen3-4B-Instruct, untuned | 19.3% | 1/20 | n/a (self-hosted) |
+  | **Qwen3-4B + LoRA, owned** (1,200 examples, 2 epochs, free T4) | **99.0%** | **17/20** | n/a (self-hosted) |
+
+  The owned 4B model learned the company's labelling conventions; the hosted general model mostly missed priority
+  and sentiment rules. **Caveat:** train and eval come from the same synthetic generator, so 99% is a best case;
+  real tickets will score lower. No eval ticket is in training (leakage check). Not yet compared to a frontier-tier model.
 - **Simulation (mechanics only):** on the 300-item synthetic eval, the stand-in "frontier" passes 95.7%, the untuned
   stand-in 34.7%, the simulated fine-tune 76.0%, then **81.3% after one correction-driven retrain** (eval gate:
   promoted), and 82.7% on a "new base". Simulated cost/1k: $0.116 (frontier price) vs $0.047 (small-model price).

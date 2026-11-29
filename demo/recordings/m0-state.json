@@ -629,6 +629,1078 @@
           "diff": "sentiment: \"negative\" ≠ \"neutral\""
         }
       ]
+    },
+    "base": {
+      "key": "base",
+      "label": "untuned base · Qwen/Qwen3-4B-Instruct-2507",
+      "provider": "self-hosted",
+      "model": "Qwen/Qwen3-4B-Instruct-2507",
+      "where": "Tesla T4 (Colab), batch 16",
+      "n": 300,
+      "passed": 58,
+      "score": 0.7788888888888889,
+      "errors": 0,
+      "cost_usd": null,
+      "cost_per_1k": null,
+      "cost_note": "free Colab GPU: no per-request price; hosting cost depends on deployment (see Savings break-even)",
+      "p50_ms": 29514,
+      "p95_ms": 31306,
+      "latency_note": "batch wall-time per request at the batch size above, on a T4-class GPU",
+      "prompt_tokens": 76063,
+      "completion_tokens": 14649,
+      "recorded_at": "2026-11-29T08:05:10.449Z",
+      "failures": [
+        {
+          "input": "Hello team, I've opened a dispute with my bank for ORD-503461 because nobody answered me. Would appreciate a reply this week. Very disappointed with t",
+          "diff": "priority: \"high\" ≠ \"medium\"; product: \"web_app\" ≠ null"
+        },
+        {
+          "input": "Hey, I've opened a dispute with my bank for ORD-103458 because nobody answered me. Please prioritise this. I'm really frustrated. Sofia",
+          "diff": "priority: \"urgent\" ≠ \"high\"; product: \"web_app\" ≠ null"
+        },
+        {
+          "input": "I've opened a dispute with my bank for ORD-828119 because nobody answered me. Whenever convenient. You can call me on +971 50 372 7646. Yusuf",
+          "diff": "priority: \"high\" ≠ \"low\"; sentiment: \"negative\" ≠ \"neutral\"; product: \"web_app\" ≠ null"
+        },
+        {
+          "input": "Hello team, My card issuer is processing a chargeback for ORD-167225. This is costing us sales every minute. Very disappointed with the service so far",
+          "diff": "priority: \"high\" ≠ \"urgent\"; product: \"web_app\" ≠ null"
+        },
+        {
+          "input": "Hey, My card issuer is processing a chargeback for ORD-350426. We have a deadline this week. Very disappointed with the service so far. Karim",
+          "diff": "product: \"web_app\" ≠ null"
+        },
+        {
+          "input": "Good morning, My card issuer is processing a chargeback for ORD-365687. Customers can't pay at checkout at all. You can call me on +971 50 726 3819. F",
+          "diff": "category: \"billing\" ≠ \"refund\"; priority: \"high\" ≠ \"urgent\"; sentiment: \"negative\" ≠ \"neutral\"; product: \"web_app\" ≠ null"
+        },
+        {
+          "input": "Hello team, My card issuer is processing a chargeback for ORD-216981. Several of our staff are affected. Honestly fed up with this. Fatima",
+          "diff": "product: \"web_app\" ≠ null"
+        },
+        {
+          "input": "Hi, Starting a chargeback on USD 135.74 unless this is reversed. No rush at all. Regards. You can call me on +971 50 642 5402. Maya",
+          "diff": "priority: \"medium\" ≠ \"low\"; sentiment: \"negative\" ≠ \"neutral\""
+        },
+        {
+          "input": "Hello team, I've opened a dispute with my bank for ORD-347935 because nobody answered me. Our whole team is blocked right now. This is unacceptable. K",
+          "diff": "category: \"billing\" ≠ \"refund\"; product: \"web_app\" ≠ null"
+        },
+        {
+          "input": "Hello team, Starting a chargeback on USD 339.44 unless this is reversed. When you get a chance, please take a look. Regards. Priya",
+          "diff": "priority: \"high\" ≠ \"medium\"; sentiment: \"negative\" ≠ \"neutral\""
+        },
+        {
+          "input": "Starting a chargeback on $317.65 unless this is reversed. Not important, just wondering. Thanks. Rahul",
+          "diff": "priority: \"medium\" ≠ \"low\"; product: \"web_app\" ≠ null"
+        },
+        {
+          "input": "My card issuer is processing a chargeback for ORD-148190. Several of our staff are affected. Thanks. Karim",
+          "diff": "product: \"web_app\" ≠ null"
+        },
+        {
+          "input": "My card issuer is processing a chargeback for ORD-712889. Thanks so much, you've been great. You can call me on +971 50 682 7536. Lena",
+          "diff": "product: \"web_app\" ≠ null"
+        },
+        {
+          "input": "Hey, Starting a chargeback on $143.44 unless this is reversed. When you get a chance, please take a look. Thanks. You can call me on +971 50 699 5659.",
+          "diff": "priority: \"high\" ≠ \"medium\"; sentiment: \"negative\" ≠ \"neutral\""
+        },
+        {
+          "input": "Hi, Starting a chargeback on 151.91 USD unless this is reversed. Thanks. You can call me on +971 50 233 9488. Maya",
+          "diff": "priority: \"high\" ≠ \"medium\"; sentiment: \"negative\" ≠ \"neutral\""
+        },
+        {
+          "input": "My card issuer is processing a chargeback for ORD-433550. Whenever convenient. Love the product otherwise! Noor",
+          "diff": "priority: \"medium\" ≠ \"low\"; product: \"web_app\" ≠ null"
+        },
+        {
+          "input": "Hello team, I disputed the 670.02 USD transaction with my bank, please reverse it on your side. Not important, just wondering. Regards. Chen",
+          "diff": "priority: \"medium\" ≠ \"low\"; product: \"web_app\" ≠ null"
+        },
+        {
+          "input": "Hey, My card issuer is processing a chargeback for ORD-874013. Several of our staff are affected. Honestly fed up with this. Jonas",
+          "diff": "product: \"web_app\" ≠ null"
+        },
+        {
+          "input": "Hey, I disputed the USD 633.40 transaction with my bank, please reverse it on your side. Thanks so much, you've been great. Chen",
+          "diff": "priority: \"high\" ≠ \"medium\""
+        },
+        {
+          "input": "Hey, Feature idea: let us schedule payouts weekly instead of daily. Would appreciate a reply this week. Thanks. Lena",
+          "diff": "sentiment: \"positive\" ≠ \"neutral\"; product: \"web_app\" ≠ null"
+        },
+        {
+          "input": "Good morning, I'd like my money back for ORD-663483. Whenever convenient. Thanks. Rahul",
+          "diff": "priority: \"medium\" ≠ \"low\"; sentiment: \"positive\" ≠ \"neutral\"; product: \"web_app\" ≠ null"
+        },
+        {
+          "input": "My invoice for order ORD-720181 shows $919.02 but I expected less. Can you explain the charge? Just curious, low priority. Very disappointed with the ",
+          "diff": "product: \"web_app\" ≠ null"
+        },
+        {
+          "input": "Hi, It would be great if the iOS app supported exporting reports to CSV. Would appreciate a reply this week. Thanks. Ethan",
+          "diff": "sentiment: \"positive\" ≠ \"neutral\""
+        },
+        {
+          "input": "Hello team, I was charged twice (139.32 USD). Please refund the duplicate. Please prioritise this. This is unacceptable. You can call me on +971 50 96",
+          "diff": "priority: \"urgent\" ≠ \"high\"; product: \"web_app\" ≠ null"
+        },
+        {
+          "input": "Hey, The merchant portal shows a blank screen after the latest update. We have a deadline this week. Thanks. You can call me on +971 50 874 4272. Jona",
+          "diff": "sentiment: \"negative\" ≠ \"neutral\""
+        },
+        {
+          "input": "Hi, Could you add dark mode to the tap-to-pay reader? Whenever convenient. Priya",
+          "diff": "priority: \"medium\" ≠ \"low\"; sentiment: \"positive\" ≠ \"neutral\""
+        },
+        {
+          "input": "Hey, I was charged twice ($931.47). Please refund the duplicate. URGENT: we need this fixed today. I'm really frustrated. Amira",
+          "diff": "product: \"web_app\" ≠ null"
+        },
+        {
+          "input": "My colleague was removed and now I can't access the dashboard as admin. Whenever convenient. Regards. Jonas",
+          "diff": "priority: \"medium\" ≠ \"low\"; sentiment: \"negative\" ≠ \"neutral\""
+        },
+        {
+          "input": "Good morning, It would be great if your website supported exporting reports to CSV. No rush at all. Regards. Maya",
+          "diff": "sentiment: \"positive\" ≠ \"neutral\""
+        },
+        {
+          "input": "Good morning, My order ORD-629955 (a new reader) still hasn't arrived after two weeks. Please prioritise this. Yusuf",
+          "diff": "sentiment: \"negative\" ≠ \"neutral\"; product: \"hardware\" ≠ null"
+        },
+        {
+          "input": "Hi, Please cancel my subscription at the end of this billing period. Let me know what you find. Thanks so much, you've been great. Chen",
+          "diff": "product: \"web_app\" ≠ null"
+        },
+        {
+          "input": "Hello team, The password reset link says it's expired every time. Several of our staff are affected. Honestly fed up with this. Hana",
+          "diff": "product: \"web_app\" ≠ null"
+        },
+        {
+          "input": "Any plans to support Apple Pay in more regions? When you get a chance, please take a look. Regards. Karim",
+          "diff": "sentiment: \"positive\" ≠ \"neutral\"; product: \"web_app\" ≠ null"
+        },
+        {
+          "input": "Hi, Do you have an office in Dubai I could visit? Let me know what you find. Regards. Chen",
+          "diff": "priority: \"low\" ≠ \"medium\""
+        },
+        {
+          "input": "Hello team, The password reset link says it's expired every time. When you get a chance, please take a look. You can call me on +971 50 104 7389. Maya",
+          "diff": "sentiment: \"negative\" ≠ \"neutral\"; product: \"web_app\" ≠ null"
+        },
+        {
+          "input": "I can't log in to your website, the 2FA code never arrives. Would appreciate a reply this week. Chen",
+          "diff": "sentiment: \"negative\" ≠ \"neutral\""
+        },
+        {
+          "input": "Hi, How do I downgrade and stop the plan from renewing? Please prioritise this. Regards. You can call me on +971 50 910 6159. Karim",
+          "diff": "sentiment: \"negative\" ≠ \"neutral\"; product: \"web_app\" ≠ null"
+        },
+        {
+          "input": "Hi, The tap-to-pay reader shows a blank screen after the latest update. Please prioritise this. Fatima",
+          "diff": "sentiment: \"negative\" ≠ \"neutral\"; product: \"web_app\" ≠ \"hardware\""
+        },
+        {
+          "input": "Hi, Getting a 500 error from your webhook on every request since this morning. You can call me on +971 50 859 4400. Sofia",
+          "diff": "priority: \"high\" ≠ \"medium\"; sentiment: \"negative\" ≠ \"neutral\"; product: \"web_app\" ≠ \"api\""
+        },
+        {
+          "input": "Hey, My colleague was removed and now I can't access the REST API as admin. When you get a chance, please take a look. Amira",
+          "diff": "sentiment: \"negative\" ≠ \"neutral\""
+        },
+        {
+          "input": "Can you ship the replacement terminal to a different address? Our whole team is blocked right now. Hana",
+          "diff": "priority: \"high\" ≠ \"urgent\"; sentiment: \"negative\" ≠ \"neutral\"; product: \"hardware\" ≠ null"
+        },
+        {
+          "input": "Hi, We're moving to another provider, please terminate our contract. This is quite important for us. Omar",
+          "diff": "sentiment: \"negative\" ≠ \"neutral\""
+        },
+        {
+          "input": "Good morning, The app on my phone keeps crashing when I open the payouts page. Please prioritise this. This is unacceptable. Hana",
+          "diff": "priority: \"urgent\" ≠ \"high\""
+        },
+        {
+          "input": "Hello team, Which plan am I on, and why did my monthly bill go up? Just curious, low priority. Love the product otherwise! Maya",
+          "diff": "product: \"web_app\" ≠ null"
+        },
+        {
+          "input": "Good morning, I'd like my money back for ORD-645854. Let me know what you find. Regards. Fatima",
+          "diff": "priority: \"high\" ≠ \"medium\"; sentiment: \"negative\" ≠ \"neutral\"; product: \"web_app\" ≠ null"
+        },
+        {
+          "input": "Hello team, Getting a 500 error from the app on my phone on every request since this morning. Would appreciate a reply this week. Honestly fed up with",
+          "diff": "priority: \"high\" ≠ \"medium\""
+        },
+        {
+          "input": "Feature idea: let us schedule payouts weekly instead of daily. When you get a chance, please take a look. Thanks. Maya",
+          "diff": "sentiment: \"positive\" ≠ \"neutral\"; product: \"web_app\" ≠ null"
+        },
+        {
+          "input": "Hello team, Can I get a refund for last month? We didn't use the service. This is quite important for us. Love the product otherwise! Ethan",
+          "diff": "product: \"web_app\" ≠ null"
+        },
+        {
+          "input": "I'm locked out of my account after too many password attempts. Our whole team is blocked right now. This is unacceptable. Diego",
+          "diff": "priority: \"high\" ≠ \"urgent\"; product: \"web_app\" ≠ null"
+        },
+        {
+          "input": "Hey, Any plans to support Apple Pay in more regions? Regards. Maya",
+          "diff": "sentiment: \"positive\" ≠ \"neutral\"; product: \"web_app\" ≠ null"
+        },
+        {
+          "input": "Good morning, I was charged 594.94 USD this month and I don't understand the fee breakdown. Would appreciate a reply this week. Maya",
+          "diff": "sentiment: \"negative\" ≠ \"neutral\"; product: \"web_app\" ≠ null"
+        },
+        {
+          "input": "Please cancel my subscription at the end of this billing period. This is quite important for us. Rahul",
+          "diff": "sentiment: \"negative\" ≠ \"neutral\"; product: \"web_app\" ≠ null"
+        },
+        {
+          "input": "Good morning, My order ORD-571036 (a new reader) still hasn't arrived after two weeks. This is quite important for us. Thanks. Lena",
+          "diff": "sentiment: \"negative\" ≠ \"neutral\"; product: \"hardware\" ≠ null"
+        },
+        {
+          "input": "Please cancel my subscription at the end of this billing period. Would appreciate a reply this week. Regards. Sofia",
+          "diff": "product: \"web_app\" ≠ null"
+        },
+        {
+          "input": "Hello team, I was charged twice (USD 999.77). Please refund the duplicate. Several of our staff are affected. Love the product otherwise! Noor",
+          "diff": "product: \"web_app\" ≠ null"
+        },
+        {
+          "input": "Hello team, Can I get a refund for last month? We didn't use the service. When you get a chance, please take a look. Honestly fed up with this. Lena",
+          "diff": "priority: \"high\" ≠ \"medium\"; product: \"web_app\" ≠ null"
+        },
+        {
+          "input": "Hey, I was charged twice (USD 583.01). Please refund the duplicate. Please prioritise this. Big fan of Northwind, keep it up! Diego",
+          "diff": "product: \"web_app\" ≠ null"
+        },
+        {
+          "input": "Hey, I was charged 900.01 USD this month and I don't understand the fee breakdown. Thanks. Rahul",
+          "diff": "sentiment: \"negative\" ≠ \"neutral\"; product: \"web_app\" ≠ null"
+        },
+        {
+          "input": "Hello team, How do I downgrade and stop the plan from renewing? This is costing us sales every minute. This is unacceptable. Rahul",
+          "diff": "priority: \"high\" ≠ \"urgent\"; product: \"web_app\" ≠ null"
+        },
+        {
+          "input": "Hello team, I'm locked out of my account after too many password attempts. Would appreciate a reply this week. Honestly fed up with this. Jonas",
+          "diff": "priority: \"high\" ≠ \"medium\"; product: \"web_app\" ≠ null"
+        },
+        {
+          "input": "Hey, Your webhook keeps crashing when I open the payouts page. This is quite important for us. Very disappointed with the service so far. Priya",
+          "diff": "product: \"web_app\" ≠ \"api\""
+        },
+        {
+          "input": "Hey, Can I get a refund for last month? We didn't use the service. Several of our staff are affected. This is unacceptable. Lena",
+          "diff": "product: \"web_app\" ≠ null"
+        },
+        {
+          "input": "How do I downgrade and stop the plan from renewing? Not important, just wondering. Thanks. You can call me on +971 50 483 3525. Hana",
+          "diff": "priority: \"medium\" ≠ \"low\"; product: \"web_app\" ≠ null"
+        },
+        {
+          "input": "Hey, Please cancel my subscription at the end of this billing period. Just curious, low priority. Omar",
+          "diff": "product: \"web_app\" ≠ null"
+        },
+        {
+          "input": "Hey, My invoice for order ORD-499234 shows 946.13 USD but I expected less. Can you explain the charge? No rush at all. Big fan of Northwind, keep it u",
+          "diff": "priority: \"medium\" ≠ \"low\"; product: \"web_app\" ≠ null"
+        },
+        {
+          "input": "I was charged 609.62 USD this month and I don't understand the fee breakdown. Please prioritise this. Honestly fed up with this. Lena",
+          "diff": "product: \"web_app\" ≠ null"
+        },
+        {
+          "input": "Good morning, Your mobile app keeps crashing when I open the payouts page. Let me know what you find. This is unacceptable. Noor",
+          "diff": "priority: \"high\" ≠ \"medium\""
+        },
+        {
+          "input": "Hey, Could you add dark mode to the dashboard? You can call me on +971 50 894 9606. Yusuf",
+          "diff": "sentiment: \"positive\" ≠ \"neutral\""
+        },
+        {
+          "input": "Hello team, Feature idea: let us schedule payouts weekly instead of daily. No rush at all. Honestly fed up with this. Jonas",
+          "diff": "priority: \"medium\" ≠ \"low\"; product: \"web_app\" ≠ null"
+        },
+        {
+          "input": "Good morning, Transactions in your mobile app show the wrong timezone. No rush at all. This is unacceptable. You can call me on +971 50 828 9592. Etha",
+          "diff": "priority: \"high\" ≠ \"low\""
+        },
+        {
+          "input": "Good morning, Please refund 100.12 USD for order ORD-994448, the item was never used. Would appreciate a reply this week. Honestly fed up with this. R",
+          "diff": "priority: \"high\" ≠ \"medium\"; product: \"web_app\" ≠ null"
+        },
+        {
+          "input": "Hey, Please refund 461.76 USD for order ORD-726743, the item was never used. Several of our staff are affected. Diego",
+          "diff": "sentiment: \"negative\" ≠ \"neutral\"; product: \"web_app\" ≠ null"
+        },
+        {
+          "input": "The password reset link says it's expired every time. No rush at all. Love the product otherwise! Ethan",
+          "diff": "priority: \"medium\" ≠ \"low\"; product: \"web_app\" ≠ null"
+        },
+        {
+          "input": "Hey, Transactions in your webhook show the wrong timezone. Not important, just wondering. Love the product otherwise! Chen",
+          "diff": "product: \"web_app\" ≠ \"api\""
+        },
+        {
+          "input": "Hey, Who should I contact about a partnership? Whenever convenient. I'm really frustrated. You can call me on +971 50 760 6533. Omar",
+          "diff": "priority: \"medium\" ≠ \"low\""
+        },
+        {
+          "input": "Hi, I was charged twice (USD 987.56). Please refund the duplicate. Would appreciate a reply this week. Regards. Jonas",
+          "diff": "priority: \"high\" ≠ \"medium\"; sentiment: \"negative\" ≠ \"neutral\""
+        },
+        {
+          "input": "Good morning, Can I get a refund for last month? We didn't use the service. When you get a chance, please take a look. I'm really frustrated. Karim",
+          "diff": "priority: \"high\" ≠ \"medium\""
+        },
+        {
+          "input": "Hey, My order ORD-711838 (a new reader) still hasn't arrived after two weeks. Production is down for us. I'm really frustrated. Ethan",
+          "diff": "priority: \"high\" ≠ \"urgent\"; product: \"hardware\" ≠ null"
+        },
+        {
+          "input": "Hi, Please cancel my subscription at the end of this billing period. Would appreciate a reply this week. Regards. Omar",
+          "diff": "product: \"web_app\" ≠ null"
+        },
+        {
+          "input": "Hello team, Can I get a refund for last month? We didn't use the service. No rush at all. Thanks. Amira",
+          "diff": "priority: \"medium\" ≠ \"low\"; sentiment: \"positive\" ≠ \"neutral\""
+        },
+        {
+          "input": "Hey, The package for ORD-889822 arrived damaged. Our whole team is blocked right now. This is unacceptable. Maya",
+          "diff": "priority: \"high\" ≠ \"urgent\"; product: \"web_app\" ≠ null"
+        },
+        {
+          "input": "Which plan am I on, and why did my monthly bill go up? When you get a chance, please take a look. Regards. Omar",
+          "diff": "sentiment: \"negative\" ≠ \"neutral\"; product: \"web_app\" ≠ null"
+        },
+        {
+          "input": "Hi, Please cancel my subscription at the end of this billing period. No rush at all. Honestly fed up with this. Rahul",
+          "diff": "priority: \"high\" ≠ \"low\"; product: \"web_app\" ≠ null"
+        },
+        {
+          "input": "Hey, How do I downgrade and stop the plan from renewing? When you get a chance, please take a look. Thanks. Omar",
+          "diff": "product: \"web_app\" ≠ null"
+        },
+        {
+          "input": "Hi, The package for ORD-702854 arrived damaged. Please prioritise this. Omar",
+          "diff": "sentiment: \"negative\" ≠ \"neutral\"; product: \"web_app\" ≠ null"
+        },
+        {
+          "input": "Good morning, Transactions in your webhook show the wrong timezone. This is costing us sales every minute. Rahul",
+          "diff": "priority: \"high\" ≠ \"urgent\"; sentiment: \"negative\" ≠ \"neutral\"; product: \"web_app\" ≠ \"api\""
+        },
+        {
+          "input": "Hello team, Getting a 500 error from the merchant portal on every request since this morning. Thanks. Diego",
+          "diff": "priority: \"high\" ≠ \"medium\"; sentiment: \"negative\" ≠ \"neutral\""
+        },
+        {
+          "input": "Hi, Please refund USD 304.68 for order ORD-778530, the item was never used. Let me know what you find. Thanks so much, you've been great. Maya",
+          "diff": "priority: \"high\" ≠ \"medium\"; product: \"web_app\" ≠ null"
+        },
+        {
+          "input": "Hi, My order ORD-532588 (a new reader) still hasn't arrived after two weeks. You can call me on +971 50 713 3841. Omar",
+          "diff": "sentiment: \"negative\" ≠ \"neutral\"; product: \"hardware\" ≠ null"
+        },
+        {
+          "input": "Hi, The receipt for ORD-796554 has the wrong VAT number on it. Our whole team is blocked right now. This is unacceptable. Rahul",
+          "diff": "priority: \"high\" ≠ \"urgent\"; product: \"web_app\" ≠ null"
+        },
+        {
+          "input": "Good morning, Who should I contact about a partnership? Whenever convenient. Jonas",
+          "diff": "category: \"feature_request\" ≠ \"other\"; priority: \"medium\" ≠ \"low\"; product: \"web_app\" ≠ null"
+        },
+        {
+          "input": "Hi, Tracking for ORD-713419 hasn't updated since it left the warehouse. Would appreciate a reply this week. Love the product otherwise! Karim",
+          "diff": "product: \"web_app\" ≠ null"
+        },
+        {
+          "input": "Tracking for ORD-669042 hasn't updated since it left the warehouse. This is unacceptable. You can call me on +971 50 787 2253. Maya",
+          "diff": "priority: \"high\" ≠ \"medium\"; product: \"web_app\" ≠ null"
+        },
+        {
+          "input": "Good morning, Do you have an office in Dubai I could visit? Whenever convenient. Honestly fed up with this. Hana",
+          "diff": "priority: \"medium\" ≠ \"low\""
+        },
+        {
+          "input": "The dashboard in Chrome keeps crashing when I open the payouts page. Would appreciate a reply this week. I'm really frustrated. Diego",
+          "diff": "priority: \"high\" ≠ \"medium\""
+        },
+        {
+          "input": "Hey, The dashboard keeps crashing when I open the payouts page. Whenever convenient. Regards. Lena",
+          "diff": "priority: \"high\" ≠ \"low\"; sentiment: \"negative\" ≠ \"neutral\"; product: \"web_app\" ≠ null"
+        },
+        {
+          "input": "Hey, I was charged twice ($925.10). Please refund the duplicate. Please prioritise this. Karim",
+          "diff": "sentiment: \"negative\" ≠ \"neutral\""
+        },
+        {
+          "input": "I'd like my money back for ORD-545430. Just curious, low priority. Very disappointed with the service so far. Ethan",
+          "diff": "product: \"web_app\" ≠ null"
+        },
+        {
+          "input": "We're moving to another provider, please terminate our contract. Just curious, low priority. Thanks. Rahul",
+          "diff": "sentiment: \"positive\" ≠ \"neutral\""
+        },
+        {
+          "input": "Good morning, Could you add dark mode to the dashboard? Whenever convenient. Thanks. Maya",
+          "diff": "sentiment: \"positive\" ≠ \"neutral\""
+        },
+        {
+          "input": "Good morning, The package for ORD-381195 arrived damaged. Customers can't pay at checkout at all. Honestly fed up with this. Chen",
+          "diff": "priority: \"high\" ≠ \"urgent\"; product: \"web_app\" ≠ null"
+        },
+        {
+          "input": "Hey, Any plans to support Apple Pay in more regions? Just curious, low priority. I'm really frustrated. Diego",
+          "diff": "product: \"web_app\" ≠ null"
+        },
+        {
+          "input": "Hi, Feature idea: let us schedule payouts weekly instead of daily. Just curious, low priority. I'm really frustrated. Karim",
+          "diff": "product: \"web_app\" ≠ null"
+        },
+        {
+          "input": "Hey, It would be great if the countertop device supported exporting reports to CSV. Just curious, low priority. Regards. You can call me on +971 50 96",
+          "diff": "sentiment: \"positive\" ≠ \"neutral\""
+        },
+        {
+          "input": "Good morning, Transactions in the dashboard show the wrong timezone. Maya",
+          "diff": "sentiment: \"negative\" ≠ \"neutral\""
+        },
+        {
+          "input": "Good morning, Your website shows a blank screen after the latest update. When you get a chance, please take a look. This is unacceptable. You can call",
+          "diff": "priority: \"urgent\" ≠ \"medium\""
+        },
+        {
+          "input": "Hello team, Getting a 500 error from the dashboard in Chrome on every request since this morning. Noor",
+          "diff": "priority: \"high\" ≠ \"medium\"; sentiment: \"negative\" ≠ \"neutral\""
+        },
+        {
+          "input": "Good morning, I'd like my money back for ORD-327104. Several of our staff are affected. Hana",
+          "diff": "sentiment: \"negative\" ≠ \"neutral\"; product: \"web_app\" ≠ null"
+        },
+        {
+          "input": "Hello team, How do I downgrade and stop the plan from renewing? When you get a chance, please take a look. Very disappointed with the service so far. ",
+          "diff": "product: \"web_app\" ≠ null"
+        },
+        {
+          "input": "Hello team, The package for ORD-826195 arrived damaged. Several of our staff are affected. Love the product otherwise! Yusuf",
+          "diff": "priority: \"medium\" ≠ \"high\"; product: \"web_app\" ≠ null"
+        },
+        {
+          "input": "Hey, The dashboard in Chrome shows a blank screen after the latest update. Would appreciate a reply this week. Regards. Omar",
+          "diff": "sentiment: \"negative\" ≠ \"neutral\""
+        },
+        {
+          "input": "Hi, Your website shows a blank screen after the latest update. Let me know what you find. I'm really frustrated. Karim",
+          "diff": "priority: \"high\" ≠ \"medium\""
+        },
+        {
+          "input": "Hey, Transactions in the merchant portal show the wrong timezone. Not important, just wondering. I'm really frustrated. You can call me on +971 50 510",
+          "diff": "priority: \"medium\" ≠ \"low\""
+        },
+        {
+          "input": "Hello team, I can't log in to the Android app, the 2FA code never arrives. Our whole team is blocked right now. Very disappointed with the service so ",
+          "diff": "priority: \"high\" ≠ \"urgent\""
+        },
+        {
+          "input": "Hello team, My colleague was removed and now I can't access the dashboard as admin. Let me know what you find. Honestly fed up with this. You can call",
+          "diff": "priority: \"high\" ≠ \"medium\""
+        },
+        {
+          "input": "Hi, Can I get a refund for last month? We didn't use the service. When you get a chance, please take a look. Thanks. You can call me on +971 50 887 74",
+          "diff": "sentiment: \"positive\" ≠ \"neutral\""
+        },
+        {
+          "input": "Can I get a refund for last month? We didn't use the service. No rush at all. I'm really frustrated. Maya",
+          "diff": "priority: \"high\" ≠ \"low\""
+        },
+        {
+          "input": "Hello team, My order ORD-197902 (a new reader) still hasn't arrived after two weeks. Very disappointed with the service so far. You can call me on +97",
+          "diff": "product: \"hardware\" ≠ null"
+        },
+        {
+          "input": "Hello team, Which plan am I on, and why did my monthly bill go up? Regards. Ethan",
+          "diff": "product: \"web_app\" ≠ null"
+        },
+        {
+          "input": "Good morning, Do you have an office in Dubai I could visit? Not important, just wondering. Very disappointed with the service so far. Karim",
+          "diff": "priority: \"medium\" ≠ \"low\""
+        },
+        {
+          "input": "Which plan am I on, and why did my monthly bill go up? This is quite important for us. Thanks. You can call me on +971 50 649 8407. Noor",
+          "diff": "priority: \"medium\" ≠ \"high\"; sentiment: \"negative\" ≠ \"neutral\"; product: \"web_app\" ≠ null"
+        },
+        {
+          "input": "Hi, It would be great if the Node SDK supported exporting reports to CSV. Whenever convenient. Love the product otherwise! You can call me on +971 50 ",
+          "diff": "priority: \"medium\" ≠ \"low\""
+        },
+        {
+          "input": "Good morning, Getting a 500 error from the Node SDK on every request since this morning. This is quite important for us. Thanks. You can call me on +9",
+          "diff": "sentiment: \"negative\" ≠ \"neutral\""
+        },
+        {
+          "input": "Hello team, The dashboard in Chrome keeps crashing when I open the payouts page. Several of our staff are affected. Love the product otherwise! Hana",
+          "diff": "priority: \"medium\" ≠ \"high\""
+        },
+        {
+          "input": "Good morning, Who should I contact about a partnership? Just curious, low priority. Love the product otherwise! Amira",
+          "diff": "category: \"feature_request\" ≠ \"other\"; product: \"web_app\" ≠ null"
+        },
+        {
+          "input": "My invoice for order ORD-409740 shows USD 484.77 but I expected less. Can you explain the charge? Please prioritise this. Honestly fed up with this. S",
+          "diff": "product: \"web_app\" ≠ null"
+        },
+        {
+          "input": "My invoice for order ORD-794600 shows USD 256.88 but I expected less. Can you explain the charge? Let me know what you find. Big fan of Northwind, kee",
+          "diff": "product: \"web_app\" ≠ null"
+        },
+        {
+          "input": "Hey, My invoice for order ORD-433069 shows USD 957.22 but I expected less. Can you explain the charge? This is quite important for us. Very disappoint",
+          "diff": "product: \"web_app\" ≠ null"
+        },
+        {
+          "input": "Good morning, The dashboard shows a blank screen after the latest update. This is quite important for us. Thanks. Sofia",
+          "diff": "sentiment: \"negative\" ≠ \"neutral\"; product: \"web_app\" ≠ null"
+        },
+        {
+          "input": "Hey, I'm locked out of my account after too many password attempts. Please prioritise this. I'm really frustrated. Fatima",
+          "diff": "priority: \"urgent\" ≠ \"high\"; product: \"web_app\" ≠ null"
+        },
+        {
+          "input": "Hello team, The password reset link says it's expired every time. Our whole team is blocked right now. This is unacceptable. Ethan",
+          "diff": "priority: \"high\" ≠ \"urgent\"; product: \"web_app\" ≠ null"
+        },
+        {
+          "input": "We're moving to another provider, please terminate our contract. We have a deadline this week. Honestly fed up with this. Maya",
+          "diff": "product: \"web_app\" ≠ null"
+        },
+        {
+          "input": "Hi, It would be great if the Android app supported exporting reports to CSV. No rush at all. You can call me on +971 50 518 4605. Amira",
+          "diff": "sentiment: \"positive\" ≠ \"neutral\""
+        },
+        {
+          "input": "Hello team, Can you ship the replacement terminal to a different address? Let me know what you find. Big fan of Northwind, keep it up! Ethan",
+          "diff": "product: \"hardware\" ≠ null"
+        },
+        {
+          "input": "Hello team, I'd like my money back for ORD-964381. Would appreciate a reply this week. Very disappointed with the service so far. Yusuf",
+          "diff": "priority: \"high\" ≠ \"medium\"; product: \"web_app\" ≠ null"
+        },
+        {
+          "input": "Hey, Please cancel my subscription at the end of this billing period. When you get a chance, please take a look. Noor",
+          "diff": "product: \"web_app\" ≠ null"
+        },
+        {
+          "input": "Hi, Who should I contact about a partnership? Just curious, low priority. Fatima",
+          "diff": "category: \"feature_request\" ≠ \"other\""
+        },
+        {
+          "input": "Hey, Which plan am I on, and why did my monthly bill go up? Customers can't pay at checkout at all. I'm really frustrated. Chen",
+          "diff": "priority: \"high\" ≠ \"urgent\"; product: \"web_app\" ≠ null"
+        },
+        {
+          "input": "Hey, My order ORD-164125 (a new reader) still hasn't arrived after two weeks. Several of our staff are affected. Priya",
+          "diff": "sentiment: \"negative\" ≠ \"neutral\"; product: \"hardware\" ≠ null"
+        },
+        {
+          "input": "Hello team, The receipt for ORD-426492 has the wrong VAT number on it. When you get a chance, please take a look. Rahul",
+          "diff": "product: \"web_app\" ≠ null"
+        },
+        {
+          "input": "Hi, Which plan am I on, and why did my monthly bill go up? When you get a chance, please take a look. Thanks so much, you've been great. Noor",
+          "diff": "product: \"web_app\" ≠ null"
+        },
+        {
+          "input": "Good morning, It would be great if the payments API supported exporting reports to CSV. Thanks. Omar",
+          "diff": "sentiment: \"positive\" ≠ \"neutral\""
+        },
+        {
+          "input": "The package for ORD-332803 arrived damaged. Let me know what you find. Thanks. Yusuf",
+          "diff": "sentiment: \"negative\" ≠ \"neutral\"; product: \"null\" ≠ null"
+        },
+        {
+          "input": "Hello team, Could you add dark mode to the dashboard in Chrome? No rush at all. I'm really frustrated. Hana",
+          "diff": "priority: \"medium\" ≠ \"low\""
+        },
+        {
+          "input": "Good morning, Getting a 500 error from the countertop device on every request since this morning. Not important, just wondering. Big fan of Northwind,",
+          "diff": "priority: \"medium\" ≠ \"low\""
+        },
+        {
+          "input": "Hello team, The password reset link says it's expired every time. Would appreciate a reply this week. Honestly fed up with this. Yusuf",
+          "diff": "priority: \"high\" ≠ \"medium\"; product: \"web_app\" ≠ null"
+        },
+        {
+          "input": "Good morning, The package for ORD-468273 arrived damaged. Customers can't pay at checkout at all. Honestly fed up with this. Jonas",
+          "diff": "priority: \"high\" ≠ \"urgent\"; product: \"web_app\" ≠ null"
+        },
+        {
+          "input": "Hey, Getting a 500 error from the merchant portal on every request since this morning. Please prioritise this. Thanks. Maya",
+          "diff": "priority: \"urgent\" ≠ \"high\"; sentiment: \"negative\" ≠ \"neutral\""
+        },
+        {
+          "input": "Hello team, I was charged 645.69 USD this month and I don't understand the fee breakdown. When you get a chance, please take a look. Love the product ",
+          "diff": "product: \"web_app\" ≠ null"
+        },
+        {
+          "input": "Hello team, Getting a 500 error from the dashboard in Chrome on every request since this morning. When you get a chance, please take a look. I'm reall",
+          "diff": "priority: \"high\" ≠ \"medium\""
+        },
+        {
+          "input": "Hello team, Any plans to support Apple Pay in more regions? Thanks so much, you've been great. Fatima",
+          "diff": "product: \"web_app\" ≠ null"
+        },
+        {
+          "input": "Hi, The package for ORD-743059 arrived damaged. Not important, just wondering. Regards. Sofia",
+          "diff": "product: \"web_app\" ≠ null"
+        },
+        {
+          "input": "Hey, I'd like my money back for ORD-627297. Regards. Sofia",
+          "diff": "sentiment: \"negative\" ≠ \"neutral\"; product: \"web_app\" ≠ null"
+        },
+        {
+          "input": "My order ORD-403171 (a new reader) still hasn't arrived after two weeks. We have a deadline this week. Regards. Hana",
+          "diff": "sentiment: \"negative\" ≠ \"neutral\"; product: \"hardware\" ≠ null"
+        },
+        {
+          "input": "Hello team, Please refund $671.55 for order ORD-716001, the item was never used. Would appreciate a reply this week. Thanks so much, you've been great",
+          "diff": "product: \"web_app\" ≠ null"
+        },
+        {
+          "input": "Please refund USD 896.07 for order ORD-582100, the item was never used. Whenever convenient. Regards. Jonas",
+          "diff": "priority: \"high\" ≠ \"low\"; sentiment: \"negative\" ≠ \"neutral\"; product: \"web_app\" ≠ null"
+        },
+        {
+          "input": "Hi, I can't log in to the dashboard in Chrome, the 2FA code never arrives. This is quite important for us. Thanks. You can call me on +971 50 919 6974",
+          "diff": "sentiment: \"negative\" ≠ \"neutral\""
+        },
+        {
+          "input": "Hello team, My order ORD-921209 (a new reader) still hasn't arrived after two weeks. Would appreciate a reply this week. Diego",
+          "diff": "sentiment: \"negative\" ≠ \"neutral\"; product: \"hardware\" ≠ null"
+        },
+        {
+          "input": "It would be great if the tap-to-pay reader supported exporting reports to CSV. No rush at all. Hana",
+          "diff": "sentiment: \"positive\" ≠ \"neutral\"; product: \"web_app\" ≠ \"hardware\""
+        },
+        {
+          "input": "I'm locked out of my account after too many password attempts. Honestly fed up with this. You can call me on +971 50 245 6978. Omar",
+          "diff": "priority: \"high\" ≠ \"medium\"; product: \"web_app\" ≠ null"
+        },
+        {
+          "input": "Good morning, Feature idea: let us schedule payouts weekly instead of daily. Whenever convenient. Thanks so much, you've been great. You can call me o",
+          "diff": "priority: \"medium\" ≠ \"low\"; product: \"web_app\" ≠ null"
+        },
+        {
+          "input": "Good morning, My invoice for order ORD-668863 shows 603.23 USD but I expected less. Can you explain the charge? Very disappointed with the service so ",
+          "diff": "priority: \"high\" ≠ \"medium\"; product: \"web_app\" ≠ null"
+        },
+        {
+          "input": "I was charged 265.22 USD this month and I don't understand the fee breakdown. Production is down for us. Thanks. Hana",
+          "diff": "priority: \"medium\" ≠ \"urgent\"; sentiment: \"negative\" ≠ \"neutral\"; product: \"web_app\" ≠ null"
+        },
+        {
+          "input": "Hi, Please cancel my subscription at the end of this billing period. We have a deadline this week. Thanks. Omar",
+          "diff": "priority: \"medium\" ≠ \"high\"; sentiment: \"positive\" ≠ \"neutral\"; product: \"web_app\" ≠ null"
+        },
+        {
+          "input": "Hello team, My colleague was removed and now I can't access the app on my phone as admin. No rush at all. This is unacceptable. Lena",
+          "diff": "priority: \"high\" ≠ \"low\""
+        },
+        {
+          "input": "Hi, Please refund USD 551.10 for order ORD-246960, the item was never used. Let me know what you find. This is unacceptable. Lena",
+          "diff": "priority: \"high\" ≠ \"medium\"; product: \"web_app\" ≠ null"
+        },
+        {
+          "input": "I was charged twice (USD 283.41). Please refund the duplicate. This is quite important for us. Love the product otherwise! Amira",
+          "diff": "product: \"web_app\" ≠ null"
+        },
+        {
+          "input": "Good morning, I'm locked out of my account after too many password attempts. Let me know what you find. Very disappointed with the service so far. Eth",
+          "diff": "priority: \"high\" ≠ \"medium\"; product: \"web_app\" ≠ null"
+        },
+        {
+          "input": "I want to close my Northwind account. Just curious, low priority. Thanks. Maya",
+          "diff": "sentiment: \"positive\" ≠ \"neutral\""
+        },
+        {
+          "input": "Hey, My invoice for order ORD-151869 shows 909.98 USD but I expected less. Can you explain the charge? Would appreciate a reply this week. Big fan of ",
+          "diff": "product: \"web_app\" ≠ null"
+        },
+        {
+          "input": "Hello team, I was charged twice (224.38 USD). Please refund the duplicate. Let me know what you find. Thanks so much, you've been great. You can call ",
+          "diff": "priority: \"high\" ≠ \"medium\""
+        },
+        {
+          "input": "Hi, Tracking for ORD-652979 hasn't updated since it left the warehouse. This is quite important for us. Jonas",
+          "diff": "sentiment: \"negative\" ≠ \"neutral\"; product: \"web_app\" ≠ null"
+        },
+        {
+          "input": "Hi, Please refund 579.95 USD for order ORD-646880, the item was never used. Let me know what you find. I'm really frustrated. Chen",
+          "diff": "priority: \"high\" ≠ \"medium\"; product: \"web_app\" ≠ null"
+        },
+        {
+          "input": "Hi, It would be great if the dashboard supported exporting reports to CSV. Not important, just wondering. Jonas",
+          "diff": "sentiment: \"positive\" ≠ \"neutral\""
+        },
+        {
+          "input": "Hi, The receipt for ORD-265317 has the wrong VAT number on it. Honestly fed up with this. You can call me on +971 50 619 5089. Noor",
+          "diff": "product: \"web_app\" ≠ null"
+        },
+        {
+          "input": "Good morning, I was charged USD 257.60 this month and I don't understand the fee breakdown. Would appreciate a reply this week. Big fan of Northwind, ",
+          "diff": "product: \"web_app\" ≠ null"
+        },
+        {
+          "input": "Hey, I'd like my money back for ORD-421400. Let me know what you find. Regards. Yusuf",
+          "diff": "priority: \"high\" ≠ \"medium\"; sentiment: \"negative\" ≠ \"neutral\"; product: \"web_app\" ≠ null"
+        },
+        {
+          "input": "Good morning, Feature idea: let us schedule payouts weekly instead of daily. No rush at all. This is unacceptable. Maya",
+          "diff": "priority: \"high\" ≠ \"low\"; product: \"web_app\" ≠ null"
+        },
+        {
+          "input": "Hey, I'm locked out of my account after too many password attempts. When you get a chance, please take a look. Very disappointed with the service so f",
+          "diff": "priority: \"high\" ≠ \"medium\"; product: \"web_app\" ≠ null"
+        },
+        {
+          "input": "Hi, I was charged 400.51 USD this month and I don't understand the fee breakdown. Would appreciate a reply this week. Regards. Priya",
+          "diff": "sentiment: \"negative\" ≠ \"neutral\"; product: \"web_app\" ≠ null"
+        },
+        {
+          "input": "My colleague was removed and now I can't access the countertop device as admin. Would appreciate a reply this week. This is unacceptable. Fatima",
+          "diff": "priority: \"high\" ≠ \"medium\""
+        },
+        {
+          "input": "Hi, I was charged 877.01 USD this month and I don't understand the fee breakdown. Let me know what you find. Regards. Jonas",
+          "diff": "sentiment: \"negative\" ≠ \"neutral\""
+        },
+        {
+          "input": "Good morning, Can I get a refund for last month? We didn't use the service. This is costing us sales every minute. Honestly fed up with this. You can ",
+          "diff": "priority: \"high\" ≠ \"urgent\""
+        },
+        {
+          "input": "Getting a 500 error from my POS terminal on every request since this morning. When you get a chance, please take a look. Thanks. Lena",
+          "diff": "priority: \"high\" ≠ \"medium\"; sentiment: \"negative\" ≠ \"neutral\""
+        },
+        {
+          "input": "Hey, The package for ORD-675191 arrived damaged. Would appreciate a reply this week. I'm really frustrated. Yusuf",
+          "diff": "priority: \"high\" ≠ \"medium\"; product: \"web_app\" ≠ null"
+        },
+        {
+          "input": "I was charged twice ($559.00). Please refund the duplicate. Customers can't pay at checkout at all. Very disappointed with the service so far. Ethan",
+          "diff": "priority: \"high\" ≠ \"urgent\"; product: \"web_app\" ≠ null"
+        },
+        {
+          "input": "Hello team, I was charged twice (144.10 USD). Please refund the duplicate. Regards. You can call me on +971 50 198 5088. Sofia",
+          "diff": "priority: \"high\" ≠ \"medium\"; sentiment: \"negative\" ≠ \"neutral\""
+        },
+        {
+          "input": "Good morning, The receipt for ORD-201371 has the wrong VAT number on it. Let me know what you find. Regards. You can call me on +971 50 767 7864. Noor",
+          "diff": "sentiment: \"negative\" ≠ \"neutral\"; product: \"web_app\" ≠ null"
+        },
+        {
+          "input": "I'd like my money back for ORD-677879. No rush at all. Love the product otherwise! Maya",
+          "diff": "priority: \"medium\" ≠ \"low\"; product: \"web_app\" ≠ null"
+        },
+        {
+          "input": "Hi, I was charged twice (USD 706.92). Please refund the duplicate. Love the product otherwise! Jonas",
+          "diff": "priority: \"high\" ≠ \"medium\"; product: \"web_app\" ≠ null"
+        },
+        {
+          "input": "Hey, I'd like my money back for ORD-303046. Our whole team is blocked right now. Regards. Fatima",
+          "diff": "priority: \"high\" ≠ \"urgent\"; sentiment: \"negative\" ≠ \"neutral\"; product: \"web_app\" ≠ null"
+        },
+        {
+          "input": "Good morning, Any plans to support Apple Pay in more regions? Let me know what you find. Thanks. Diego",
+          "diff": "sentiment: \"positive\" ≠ \"neutral\"; product: \"web_app\" ≠ null"
+        },
+        {
+          "input": "The receipt for ORD-833280 has the wrong VAT number on it. Our whole team is blocked right now. Honestly fed up with this. You can call me on +971 50 ",
+          "diff": "priority: \"high\" ≠ \"urgent\"; product: \"web_app\" ≠ null"
+        },
+        {
+          "input": "Hey, I'm locked out of my account after too many password attempts. When you get a chance, please take a look. Lena",
+          "diff": "sentiment: \"negative\" ≠ \"neutral\"; product: \"web_app\" ≠ null"
+        },
+        {
+          "input": "Hi, How do I downgrade and stop the plan from renewing? Customers can't pay at checkout at all. Thanks. Fatima",
+          "diff": "priority: \"high\" ≠ \"urgent\"; sentiment: \"negative\" ≠ \"neutral\"; product: \"web_app\" ≠ null"
+        },
+        {
+          "input": "My order ORD-233957 (a new reader) still hasn't arrived after two weeks. URGENT: we need this fixed today. Yusuf",
+          "diff": "sentiment: \"negative\" ≠ \"neutral\"; product: \"hardware\" ≠ null"
+        },
+        {
+          "input": "Good morning, Who should I contact about a partnership? You can call me on +971 50 135 2513. Ethan",
+          "diff": "priority: \"low\" ≠ \"medium\""
+        },
+        {
+          "input": "Hi, Tracking for ORD-403744 hasn't updated since it left the warehouse. Please prioritise this. Regards. Noor",
+          "diff": "sentiment: \"negative\" ≠ \"neutral\"; product: \"web_app\" ≠ null"
+        },
+        {
+          "input": "Hi, My POS terminal keeps crashing when I open the payouts page. This is costing us sales every minute. I'm really frustrated. You can call me on +971",
+          "diff": "priority: \"high\" ≠ \"urgent\""
+        },
+        {
+          "input": "Feature idea: let us schedule payouts weekly instead of daily. Just curious, low priority. Very disappointed with the service so far. Rahul",
+          "diff": "product: \"web_app\" ≠ null"
+        },
+        {
+          "input": "Hi, Getting a 500 error from the Android app on every request since this morning. When you get a chance, please take a look. Love the product otherwis",
+          "diff": "priority: \"high\" ≠ \"medium\""
+        },
+        {
+          "input": "Hey, Can I get a refund for last month? We didn't use the service. Would appreciate a reply this week. Jonas",
+          "diff": "priority: \"high\" ≠ \"medium\"; sentiment: \"negative\" ≠ \"neutral\"; product: \"web_app\" ≠ null"
+        },
+        {
+          "input": "Hey, Getting a 500 error from the dashboard on every request since this morning. Regards. Amira",
+          "diff": "priority: \"high\" ≠ \"medium\"; sentiment: \"negative\" ≠ \"neutral\""
+        },
+        {
+          "input": "Hey, The package for ORD-927546 arrived damaged. When you get a chance, please take a look. Regards. Fatima",
+          "diff": "sentiment: \"negative\" ≠ \"neutral\"; product: \"null\" ≠ null"
+        },
+        {
+          "input": "Good morning, I'm locked out of my account after too many password attempts. When you get a chance, please take a look. Regards. You can call me on +9",
+          "diff": "sentiment: \"negative\" ≠ \"neutral\"; product: \"web_app\" ≠ null"
+        },
+        {
+          "input": "Hey, I was charged USD 451.54 this month and I don't understand the fee breakdown. Rahul",
+          "diff": "sentiment: \"negative\" ≠ \"neutral\"; product: \"web_app\" ≠ null"
+        },
+        {
+          "input": "Good morning, The payments API shows a blank screen after the latest update. Diego",
+          "diff": "priority: \"high\" ≠ \"medium\"; sentiment: \"negative\" ≠ \"neutral\""
+        },
+        {
+          "input": "Hello team, Tracking for ORD-897132 hasn't updated since it left the warehouse. Our whole team is blocked right now. Honestly fed up with this. Ethan",
+          "diff": "priority: \"high\" ≠ \"urgent\"; product: \"web_app\" ≠ null"
+        },
+        {
+          "input": "Hello team, Feature idea: let us schedule payouts weekly instead of daily. Whenever convenient. Regards. Noor",
+          "diff": "priority: \"medium\" ≠ \"low\"; sentiment: \"positive\" ≠ \"neutral\"; product: \"web_app\" ≠ null"
+        },
+        {
+          "input": "We're moving to another provider, please terminate our contract. Would appreciate a reply this week. Very disappointed with the service so far. Karim",
+          "diff": "priority: \"high\" ≠ \"medium\""
+        },
+        {
+          "input": "Hi, Any plans to support Apple Pay in more regions? No rush at all. Regards. Ethan",
+          "diff": "sentiment: \"positive\" ≠ \"neutral\"; product: \"web_app\" ≠ null"
+        },
+        {
+          "input": "Hey, My invoice for order ORD-241191 shows 858.78 USD but I expected less. Can you explain the charge? Would appreciate a reply this week. Thanks so m",
+          "diff": "product: \"web_app\" ≠ null"
+        },
+        {
+          "input": "Hey, Please refund 713.53 USD for order ORD-854103, the item was never used. Would appreciate a reply this week. Thanks. Ethan",
+          "diff": "priority: \"high\" ≠ \"medium\"; sentiment: \"negative\" ≠ \"neutral\"; product: \"web_app\" ≠ null"
+        },
+        {
+          "input": "The countertop device shows a blank screen after the latest update. Not important, just wondering. Thanks. Fatima",
+          "diff": "priority: \"medium\" ≠ \"low\""
+        },
+        {
+          "input": "Hi, Which plan am I on, and why did my monthly bill go up? Would appreciate a reply this week. Very disappointed with the service so far. Fatima",
+          "diff": "priority: \"high\" ≠ \"medium\"; product: \"web_app\" ≠ null"
+        },
+        {
+          "input": "Hello team, I was charged 11.86 USD this month and I don't understand the fee breakdown. When you get a chance, please take a look. Thanks. Priya",
+          "diff": "sentiment: \"negative\" ≠ \"neutral\"; product: \"web_app\" ≠ null"
+        },
+        {
+          "input": "Which plan am I on, and why did my monthly bill go up? Several of our staff are affected. Honestly fed up with this. You can call me on +971 50 209 17",
+          "diff": "product: \"web_app\" ≠ null"
+        },
+        {
+          "input": "My invoice for order ORD-879076 shows USD 409.92 but I expected less. Can you explain the charge? When you get a chance, please take a look. Big fan o",
+          "diff": "product: \"web_app\" ≠ null"
+        },
+        {
+          "input": "Hi, It would be great if the tap-to-pay reader supported exporting reports to CSV. No rush at all. Very disappointed with the service so far. You can ",
+          "diff": "product: \"web_app\" ≠ \"hardware\""
+        },
+        {
+          "input": "Hi, I'd like my money back for ORD-194316. Customers can't pay at checkout at all. This is unacceptable. Lena",
+          "diff": "priority: \"high\" ≠ \"urgent\"; product: \"web_app\" ≠ null"
+        },
+        {
+          "input": "Hi, We're moving to another provider, please terminate our contract. When you get a chance, please take a look. Honestly fed up with this. Karim",
+          "diff": "priority: \"high\" ≠ \"medium\""
+        },
+        {
+          "input": "Hi, I was charged $993.57 this month and I don't understand the fee breakdown. I'm really frustrated. Maya",
+          "diff": "priority: \"high\" ≠ \"medium\"; product: \"web_app\" ≠ null"
+        },
+        {
+          "input": "Hey, Can I get a refund for last month? We didn't use the service. This is quite important for us. Thanks. You can call me on +971 50 147 1396. Fatima",
+          "diff": "sentiment: \"negative\" ≠ \"neutral\""
+        },
+        {
+          "input": "Hi, Tracking for ORD-428637 hasn't updated since it left the warehouse. When you get a chance, please take a look. Thanks. Noor",
+          "diff": "product: \"web_app\" ≠ null"
+        },
+        {
+          "input": "Hey, Please cancel my subscription at the end of this billing period. Production is down for us. This is unacceptable. Amira",
+          "diff": "priority: \"high\" ≠ \"urgent\"; product: \"web_app\" ≠ null"
+        },
+        {
+          "input": "Hey, The package for ORD-388214 arrived damaged. URGENT: we need this fixed today. Honestly fed up with this. Diego",
+          "diff": "product: \"web_app\" ≠ null"
+        },
+        {
+          "input": "Hi, It would be great if my POS terminal supported exporting reports to CSV. Let me know what you find. Honestly fed up with this. You can call me on ",
+          "diff": "product: null ≠ \"hardware\""
+        },
+        {
+          "input": "Good morning, The password reset link says it's expired every time. No rush at all. Big fan of Northwind, keep it up! You can call me on +971 50 300 5",
+          "diff": "priority: \"medium\" ≠ \"low\"; product: \"web_app\" ≠ null"
+        },
+        {
+          "input": "Good morning, I was charged twice ($116.70). Please refund the duplicate. Would appreciate a reply this week. Thanks. Karim",
+          "diff": "priority: \"high\" ≠ \"medium\"; sentiment: \"negative\" ≠ \"neutral\"; product: \"web_app\" ≠ null"
+        },
+        {
+          "input": "Good morning, Feature idea: let us schedule payouts weekly instead of daily. No rush at all. Sofia",
+          "diff": "priority: \"medium\" ≠ \"low\"; sentiment: \"positive\" ≠ \"neutral\"; product: \"web_app\" ≠ null"
+        },
+        {
+          "input": "Good morning, Transactions in the dashboard show the wrong timezone. Thanks. You can call me on +971 50 316 1635. Priya",
+          "diff": "sentiment: \"positive\" ≠ \"neutral\""
+        },
+        {
+          "input": "Hey, The receipt for ORD-177859 has the wrong VAT number on it. Let me know what you find. Love the product otherwise! You can call me on +971 50 754 ",
+          "diff": "product: \"web_app\" ≠ null"
+        },
+        {
+          "input": "Good morning, The receipt for ORD-195507 has the wrong VAT number on it. We have a deadline this week. Honestly fed up with this. Hana",
+          "diff": "product: \"web_app\" ≠ null"
+        },
+        {
+          "input": "Hey, My order ORD-139793 (a new reader) still hasn't arrived after two weeks. When you get a chance, please take a look. Noor",
+          "diff": "sentiment: \"negative\" ≠ \"neutral\"; product: \"hardware\" ≠ null"
+        },
+        {
+          "input": "Which plan am I on, and why did my monthly bill go up? Would appreciate a reply this week. Hana",
+          "diff": "product: \"web_app\" ≠ null"
+        },
+        {
+          "input": "Good morning, I want to close my Northwind account. No rush at all. Love the product otherwise! Lena",
+          "diff": "product: \"web_app\" ≠ null"
+        },
+        {
+          "input": "Good morning, Please cancel my subscription at the end of this billing period. When you get a chance, please take a look. Love the product otherwise! ",
+          "diff": "product: \"web_app\" ≠ null"
+        },
+        {
+          "input": "Do you have an office in Dubai I could visit? Whenever convenient. Honestly fed up with this. You can call me on +971 50 977 3907. Noor",
+          "diff": "priority: \"medium\" ≠ \"low\""
+        },
+        {
+          "input": "Good morning, The Android app shows a blank screen after the latest update. When you get a chance, please take a look. Thanks. You can call me on +971",
+          "diff": "priority: \"high\" ≠ \"medium\"; sentiment: \"negative\" ≠ \"neutral\""
+        },
+        {
+          "input": "Good morning, I want to close my Northwind account. This is costing us sales every minute. I'm really frustrated. Sofia",
+          "diff": "priority: \"high\" ≠ \"urgent\""
+        },
+        {
+          "input": "Hi, Please refund USD 326.21 for order ORD-499686, the item was never used. Several of our staff are affected. Maya",
+          "diff": "sentiment: \"negative\" ≠ \"neutral\"; product: \"web_app\" ≠ null"
+        },
+        {
+          "input": "Hello team, My POS terminal shows a blank screen after the latest update. Not important, just wondering. Regards. Hana",
+          "diff": "priority: \"medium\" ≠ \"low\""
+        }
+      ]
+    },
+    "owned": {
+      "key": "owned",
+      "label": "owned · LoRA Qwen/Qwen3-4B-Instruct-2507",
+      "provider": "self-hosted",
+      "model": "Qwen/Qwen3-4B-Instruct-2507",
+      "where": "Tesla T4 (Colab), batch 16",
+      "n": 300,
+      "passed": 297,
+      "score": 0.9983333333333333,
+      "errors": 0,
+      "cost_usd": null,
+      "cost_per_1k": null,
+      "cost_note": "free Colab GPU: no per-request price; hosting cost depends on deployment (see Savings break-even)",
+      "p50_ms": 25686,
+      "p95_ms": 26901,
+      "latency_note": "batch wall-time per request at the batch size above, on a T4-class GPU",
+      "prompt_tokens": 76063,
+      "completion_tokens": 9322,
+      "recorded_at": "2026-11-29T08:05:10.451Z",
+      "failures": [
+        {
+          "input": "Good morning, My card issuer is processing a chargeback for ORD-365687. Customers can't pay at checkout at all. You can call me on +971 50 726 3819. F",
+          "diff": "category: \"billing\" ≠ \"refund\""
+        },
+        {
+          "input": "Hello team, I've opened a dispute with my bank for ORD-347935 because nobody answered me. Our whole team is blocked right now. This is unacceptable. K",
+          "diff": "category: \"billing\" ≠ \"refund\""
+        },
+        {
+          "input": "My card issuer is processing a chargeback for ORD-148190. Several of our staff are affected. Thanks. Karim",
+          "diff": "category: \"billing\" ≠ \"refund\""
+        }
+      ]
+    }
+  },
+  "colab_meta": {
+    "model": "Qwen/Qwen3-4B-Instruct-2507",
+    "device": "cuda",
+    "dtype": "torch.bfloat16",
+    "gpu": "Tesla T4",
+    "torch": "2.14.1+cu130",
+    "transformers": "5.24.1",
+    "peft": "0.22.0",
+    "hyperparams": {
+      "model": "Qwen/Qwen3-4B-Instruct-2507",
+      "epochs": 2,
+      "lr": 0.0002,
+      "lora_r": 16,
+      "batch": 4,
+      "grad_accum": 4,
+      "max_len": 768,
+      "gen_batch": 16,
+      "max_new_tokens": 160,
+      "limit_train": 0,
+      "limit_eval": 0,
+      "eval_base": true,
+      "dtype": "auto",
+      "cpu_test": false,
+      "seed": 42
+    },
+    "n_train": 1200,
+    "n_eval": 300,
+    "cpu_test": false,
+    "base_generation": {
+      "items": 300,
+      "wall_s": 559.75,
+      "items_per_s": 0.536,
+      "gen_tokens_per_s": 26.2,
+      "gen_batch": 16
+    },
+    "train_s": 9191.2,
+    "optimizer_steps": 150,
+    "loss_first": 1.0843,
+    "loss_last10": 0.0001,
+    "peak_mem_gb": 11.38,
+    "owned_generation": {
+      "items": 300,
+      "wall_s": 486.56,
+      "items_per_s": 0.617,
+      "gen_tokens_per_s": 19.2,
+      "gen_batch": 16
     }
   }
 }

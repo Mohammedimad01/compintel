@@ -226,6 +226,8 @@ function cmdReport() {
       : `**The core claim is NOT proven yet.** The owned model passes ${pr(o)} vs ${f.label} at ${pr(f)}. Next levers: more epochs, a larger base (Qwen3-8B), more data, constrained JSON decoding.`
     : "Incomplete: run the missing steps.";
   const meta = state.colab_meta as Record<string, unknown> | undefined;
+  const DISPUTE = /dispute|chargeback/i;
+  const disputeN = evalSet.filter((r) => DISPUTE.test(bodyOf(r))).length;
   const lowTier = f && !f.label.startsWith("frontier");
   const md = `# M0 results: hosted API model vs owned model (REAL runs)
 ${lowTier ? `\n> **Baseline caveat:** the API baseline is ${f!.model}, Google's low-cost tier, **not** a frontier model. The Gemini\n> frontier model's free tier allows 20 requests/day, too few for a 300-item eval. A frontier comparison needs a paid key.\n` : ""}
@@ -242,10 +244,25 @@ ${order.map((r) => `- **${r.label}**: cost: ${r.cost_note}. Latency: ${r.latency
 ${meta ? `- Fine-tune: ${String(meta.model)}, LoRA r=${String((meta.hyperparams as Record<string, unknown>)?.lora_r)}, ${String((meta.hyperparams as Record<string, unknown>)?.epochs)} epochs, ${String(meta.optimizer_steps)} steps in ${String(meta.train_s)} s on ${String(meta.gpu)} (loss ${String(meta.loss_first)} → ${String(meta.loss_last10)}); torch ${String(meta.torch)}, transformers ${String(meta.transformers)}, peft ${String(meta.peft)}.` : ""}
 - Latencies are not comparable one-to-one: an API round-trip from a cloud session vs batched generation on a free T4.
 
+## Hard slice: 20 dispute/chargeback tickets
+
+${order.map((r) => `- ${r.label}: ${disputeN - r.failures.filter((x) => DISPUTE.test(x.input)).length}/${disputeN}`).join("\n")}
+
 ## Verdict
 
 ${verdict}
 ${b && o ? `\nFine-tuning moved the small model from ${pr(b)} to ${pr(o)}.` : ""}
+
+## What this does and does not prove
+
+- **Proves:** with 1,200 labelled examples and ~$0 of compute, a 4B open model you own learns a company's labelling
+  conventions (priority/sentiment rules, the dispute→refund rule) that a hosted general model gets wrong out of the box.
+- **Does not prove:** the same margin on real customer tickets. Train and eval come from the **same synthetic
+  generator**, so the fine-tune learned that generator's rules; real data is noisier and labels are less consistent.
+  Expect a lower number on real traffic. No eval ticket appears in training (exact match: 0; no eval ticket has
+  5-gram Jaccard ≥ 0.7 with any training ticket).
+- **Not yet compared:** a frontier-tier model (needs a paid key; see D26), and a priced owned-model deployment
+  (see the Savings break-even; Colab compute is free and has no per-request price).
 
 ## Sample failures
 
