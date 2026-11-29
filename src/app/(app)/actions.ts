@@ -209,8 +209,14 @@ export async function feedbackAction(f: FormData) {
 // ── demo ──────────────────────────────────────────────────────
 export async function demoStepAction(f: FormData) {
   const c = await ctx();
-  const msg = await runDemoStep(c.orgId, s(f, "step") as DemoStep, c.actor);
-  await db()`insert into audit_log (org_id, actor, action, meta) values (${c.orgId}, ${c.actor}, 'demo.message', ${db().json({ step: s(f, "step"), msg } as never)})`;
+  const step = s(f, "step") as DemoStep;
+  try {
+    const msg = await runDemoStep(c.orgId, step, c.actor);
+    await db()`insert into audit_log (org_id, actor, action, meta) values (${c.orgId}, ${c.actor}, 'demo.message', ${db().json({ step, msg } as never)})`;
+  } catch (e) {
+    // Show the failure on the step's card instead of crashing the page mid-pitch.
+    await db()`insert into audit_log (org_id, actor, action, meta) values (${c.orgId}, ${c.actor}, 'demo.error', ${db().json({ step, msg: (e as Error).message.slice(0, 300) } as never)})`;
+  }
   revalidatePath("/", "layout");
 }
 

@@ -13,6 +13,7 @@ import { MockInferenceProvider } from "@/lib/providers/mock";
 import { redactMessages, RedactionConfig } from "@/lib/redact";
 import { handleChatCompletion, resolveTask } from "./gateway";
 import { importTraces, inputHash } from "./traces";
+import { tick } from "./jobs";
 import { buildEvalSet, startEvalRun } from "./evals";
 import { buildDataset } from "./datasets";
 import { promote, rerunOnNewBase, retrain, startFineTune } from "./training";
@@ -69,12 +70,24 @@ function goldByHash(task: Task) {
   return m;
 }
 
+async function finishReadyJobs(orgId: string, budgetMs: number) {
+  const deadline = Date.now() + budgetMs;
+  while (Date.now() < deadline) {
+    const r = await tick({ orgId, budgetMs: Math.max(1_000, deadline - Date.now()) });
+    if (!r.length) return;
+  }
+}
+
 export async function runDemoStep(orgId: string, step: DemoStep, actor: string): Promise<string> {
   const c = cfg();
   const task = await demoTask(orgId);
   const sql = db();
   const { history, production } = generateSynthetic(42);
   await audit(orgId, actor, `demo.${step}`);
+  // Each step builds on the previous step's background jobs (eval runs, fine-tunes). Finish the ones that are
+  // ready now, so a presenter clicking straight through never races the job runner. Real-provider jobs that
+  // are waiting on a remote fine-tune stay queued and are reported by the step that needs them.
+  if (step !== "capture") await finishReadyJobs(orgId, 45_000);
 
   switch (step) {
     case "capture": {

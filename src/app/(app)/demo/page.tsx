@@ -9,17 +9,23 @@ import { Badge, Card, CardBody, CardHeader, PageHeader, Table, Td, Th } from "@/
 import { ms, pct, usd } from "@/lib/utils";
 
 export const dynamic = "force-dynamic";
+export const maxDuration = 60;
 
 export default async function Demo() {
   const u = await requireUser();
   const { msgs, task, runs } = await asUser(u.id, async (tx) => {
-    const msgs = await tx<{ meta: { step: string; msg: string } }[]>`select meta from audit_log where action = 'demo.message' order by created_at`;
+    const msgs = await tx<{ action: string; meta: { step: string; msg: string } }[]>`select action, meta from audit_log where action in ('demo.message', 'demo.error')
+      and created_at > coalesce((select max(created_at) from audit_log where action = 'demo.reset'), '-infinity'::timestamptz) order by created_at`;
     const [task] = await tx<{ id: string; primary_eval_set_id: string | null; promoted_model_version_id: string | null }[]>`select id, primary_eval_set_id, promoted_model_version_id from tasks where slug = 'support-triage'`;
     const runs = task?.primary_eval_set_id ? await tx<{ label: string; score: number | null; cost_per_1k: number | null; p50_ms: number | null; status: string; model_version_id: string | null; n_passed: number; n_total: number; is_simulated: boolean }[]>`
       select label, score::float8, cost_per_1k::float8, p50_ms, status, model_version_id, n_passed, n_total, is_simulated from eval_runs where eval_set_id = ${task.primary_eval_set_id} order by created_at` : [];
     return { msgs, task, runs };
   });
-  const done = new Map(msgs.map((m) => [m.meta.step, m.meta.msg]));
+  const done = new Map<string, string>(), failed = new Map<string, string>();
+  for (const m of msgs) {
+    if (m.action === "demo.message") { done.set(m.meta.step, m.meta.msg); failed.delete(m.meta.step); }
+    else failed.set(m.meta.step, m.meta.msg);
+  }
   const live = process.env.DEMO_LIVE === "true" && !env.demoOffline;
   const rec = loadRecordings();
   return (
@@ -44,6 +50,7 @@ export default async function Demo() {
                     <div className="font-medium">{s.title}</div>
                     <p className="mt-1 text-sm text-[var(--color-muted)]">{s.blurb}</p>
                     {done.has(s.id) && <p className="mt-2 text-sm text-[var(--color-good)]">✓ {done.get(s.id)}</p>}
+                    {failed.has(s.id) && <p className="mt-2 text-sm text-[var(--color-bad)]">Didn&apos;t finish: {failed.get(s.id)}. Wait for running jobs (top right), then run it again.</p>}
                   </div>
                   <form action={demoStepAction}>
                     <input type="hidden" name="step" value={s.id} />
