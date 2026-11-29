@@ -1,6 +1,6 @@
 /**
  * Renders demo/video/scene.html to MP4, frame by frame.
- *   node demo/video/render.cjs [out.mp4] [--fps 30] [--from 0] [--to 110] [--stills 2,22,45]
+ *   node demo/video/render.cjs [out.mp4] [--scene scene60.html] [--fps 30] [--from 0] [--to 110] [--stills 2,22,45]
  * Serves the repo root on a local port so fonts, brand masks and screenshots load from their real paths.
  * Requires ffmpeg on PATH and the preinstalled Playwright Chromium.
  */
@@ -30,7 +30,7 @@ const server = http.createServer((req, res) => {
   const port = server.address().port;
   const browser = await chromium.launch();
   const page = await browser.newPage({ viewport: { width: 1920, height: 1080 }, deviceScaleFactor: 1 });
-  await page.goto(`http://127.0.0.1:${port}/demo/video/scene.html`);
+  await page.goto(`http://127.0.0.1:${port}/demo/video/${opt("--scene", "scene.html")}`);
   await page.evaluate(() => document.fonts.ready);
   await page.waitForFunction(() => [...document.images].every((i) => i.complete && i.naturalWidth > 0));
   const duration = await page.evaluate(() => window.DURATION);

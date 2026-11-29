@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Compintel 60s cut</title>
+<!--
+  Fast 54-second cut of the Compintel pitch. Timeline is locked to the narration clips in vo/ (see
+  build60.sh): each scene starts a little before its line and ends just after it. render(t) is deterministic;
+  render.cjs --scene scene60.html steps it at 30 fps. All product footage is real app screenshots.
+-->
+<style>
+  @font-face { font-family: Geist; src: url(/node_modules/geist/dist/fonts/geist-sans/Geist-Variable.woff2) format("woff2"); font-weight: 100 900; }
+  @font-face { font-family: GeistMono; src: url(/node_modules/geist/dist/fonts/geist-mono/GeistMono-Variable.woff2) format("woff2"); font-weight: 100 900; }
+  :root { --ink: #0a2540; --slate: #4a5d74; --indigo: #5145e5; --indigo-l: #8f88ff; --paper: #f6f9fc; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1920px; height: 1080px; overflow: hidden; background: #061325; }
+  body { font-family: Geist, system-ui, sans-serif; -webkit-font-smoothing: antialiased; font-feature-settings: "ss01", "cv11"; }
+  .abs { position: absolute; } .layer { position: absolute; inset: 0; } .hide { visibility: hidden; }
+  .mask { background: currentColor; -webkit-mask-repeat: no-repeat; -webkit-mask-size: contain; -webkit-mask-position: center; }
+  .w { display: inline-block; white-space: pre; } .line { display: block; overflow: hidden; padding-bottom: .1em; }
+  #bgDark { background: radial-gradient(1200px 700px at 50% 45%, #0e2446 0%, #061325 70%); }
+  #bgLight { background: var(--paper); }
+  #glow { left: 50%; top: 46%; width: 1200px; height: 760px; margin: -380px 0 0 -600px; border-radius: 50%;
+    background: radial-gradient(closest-side, rgba(110,96,255,.6), rgba(62,199,245,.2) 55%, transparent 75%); filter: blur(24px); }
+  #band { left: -300px; right: -300px; top: -460px; height: 940px; transform-origin: top left;
+    background: radial-gradient(60% 90% at 12% 30%, #7a6cff 0%, transparent 60%), radial-gradient(50% 80% at 45% 10%, #3ec7f5 0%, transparent 55%),
+      radial-gradient(55% 90% at 78% 35%, #ff7ac0 0%, transparent 58%), radial-gradient(45% 70% at 96% 80%, #ffb547 0%, transparent 60%),
+      linear-gradient(120deg, #5145e5, #8b5cf6 40%, #ec4899 75%, #f59e0b);
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, rgba(0,0,0,.3) 26%, #000 55%); }
+  .logo { color: #e7ecf3; height: 112px; width: 660px; left: 630px; -webkit-mask-image: url(/public/brand/logo-mask.png); }
+  .tag { color: #b9c6d8; font-size: 36px; text-align: center; width: 100%; letter-spacing: -0.01em; }
+  .h-xl { font-size: 96px; line-height: 1.02; font-weight: 600; letter-spacing: -0.04em; }
+  .h-l { font-size: 72px; line-height: 1.04; font-weight: 600; letter-spacing: -0.035em; }
+  .accent { color: var(--indigo-l); } .accent-d { color: var(--indigo); }
+  .chip { display: inline-flex; align-items: center; gap: 16px; font-size: 40px; font-weight: 600; letter-spacing: -0.02em; color: #e7ecf3;
+    background: rgba(143,136,255,.14); border: 1px solid rgba(143,136,255,.35); padding: 18px 30px; border-radius: 18px; }
+  .chip i { width: 14px; height: 14px; border-radius: 4px; background: var(--indigo-l); }
+  #loopSvg { left: 960px; top: 130px; width: 820px; height: 820px; }
+  .dot { position: absolute; width: 34px; height: 34px; border-radius: 50%; background: #fff; border: 8px solid var(--indigo); box-shadow: 0 6px 18px rgba(81,69,229,.35); }
+  .node { position: absolute; width: 180px; margin-left: -90px; text-align: center; font-size: 28px; font-weight: 600; color: var(--ink); }
+  #loopCore { left: 1370px; top: 540px; width: 230px; height: 230px; margin: -115px 0 0 -115px; border-radius: 50%; background: #fff;
+    box-shadow: 0 30px 60px -20px rgba(10,37,64,.35); display: flex; align-items: center; justify-content: center; flex-direction: column; }
+  #loopCore span { font-size: 19px; color: var(--slate); } #loopCore strong { font-size: 31px; color: var(--ink); letter-spacing: -0.02em; }
+  #code { left: 840px; top: 270px; width: 960px; border-radius: 18px; background: #061a30; border: 1px solid #1d3a5f; overflow: hidden; box-shadow: 0 50px 100px -30px rgba(10,37,64,.55); }
+  #code header { display: flex; justify-content: space-between; padding: 16px 22px; color: #8ea3bd; font: 500 18px GeistMono, monospace; border-bottom: 1px solid #1d3a5f; }
+  #code pre { padding: 28px 30px; color: #8ea3bd; font: 400 24px/1.65 GeistMono, monospace; position: relative; }
+  #hl { left: 0; right: 0; height: 40px; background: rgba(143,136,255,.25); border-left: 5px solid var(--indigo-l); transform-origin: left center; }
+  #win { left: 300px; top: 64px; width: 1520px; border-radius: 18px; overflow: hidden; background: #fff; border: 1px solid #dfe5ee;
+    box-shadow: 0 60px 120px -30px rgba(10,37,64,.45), 0 30px 60px -30px rgba(10,37,64,.4); }
+  #win .bar { height: 42px; background: #f1f4f9; border-bottom: 1px solid #e3e8ee; display: flex; align-items: center; padding: 0 16px; gap: 8px; }
+  #win .bar i { width: 12px; height: 12px; border-radius: 50%; background: #cfd7e2; }
+  #win .url { margin-left: 18px; width: 560px; height: 26px; border-radius: 7px; background: #fff; border: 1px solid #e3e8ee; font: 500 15px GeistMono, monospace; color: var(--slate); display: flex; align-items: center; padding: 0 12px; }
+  #vp { position: relative; width: 1520px; height: 950px; overflow: hidden; background: #f6f9fc; }
+  #vp .shot { position: absolute; left: 0; top: 0; width: 1520px; height: 950px; overflow: hidden; }
+  #vp .shot img { position: absolute; left: 0; top: 0; width: 1520px; height: 950px; transform-origin: 0 0; }
+  #simTag { right: 18px; top: 9px; font-size: 14px; font-weight: 500; color: #8a5a06; background: #fdf2dc; padding: 4px 10px; border-radius: 6px; z-index: 50; }
+  #cursor { width: 38px; height: 38px; filter: drop-shadow(0 3px 4px rgba(10,37,64,.35)); z-index: 60; }
+  #ripple { width: 76px; height: 76px; margin: -38px 0 0 -38px; border-radius: 50%; border: 5px solid var(--indigo); z-index: 59; }
+  #cap { left: 56px; top: 700px; width: 520px; background: rgba(255,255,255,.97); border: 1px solid #e3e8ee; border-radius: 22px; padding: 30px 34px; box-shadow: 0 40px 80px -30px rgba(10,37,64,.45); overflow: hidden; }
+  #capNum { font: 600 19px GeistMono, monospace; color: var(--indigo); letter-spacing: .05em; }
+  #capTitle { margin-top: 10px; font-size: 46px; font-weight: 600; letter-spacing: -0.035em; color: var(--ink); line-height: 1.04; }
+  #capBar { left: 0; bottom: 0; height: 5px; width: 100%; background: linear-gradient(90deg,#5145e5,#8b5cf6,#ec4899); transform-origin: left; }
+  .bar-row { position: absolute; left: 240px; width: 1440px; }
+  .bar-label { font-size: 28px; font-weight: 500; color: #c9d5e5; display: flex; justify-content: space-between; align-items: baseline; }
+  .bar-label .v { font: 600 64px Geist; letter-spacing: -0.035em; color: #e7ecf3; font-variant-numeric: tabular-nums; }
+  .bar-track { margin-top: 14px; height: 20px; border-radius: 10px; background: #13284a; }
+  .bar-fill { height: 20px; border-radius: 10px; transform-origin: left center; }
+</style>
+</head>
+<body>
+  <div id="bgDark" class="layer"></div><div id="bgLight" class="layer"></div>
+  <div id="glow" class="abs"></div><div id="band" class="abs"></div>
+
+  <div id="logo1" class="abs logo mask" style="top:410px"></div>
+  <div id="tag1" class="abs tag" style="top:560px">Own your intelligence.</div>
+
+  <div id="p1" class="abs h-xl" style="left:150px; top:200px; width:1650px; color:#e7ecf3"></div>
+  <div id="pains" class="abs" style="left:150px; top:560px; display:flex; gap:22px; flex-wrap:wrap; width:1650px">
+    <div id="pa" class="chip"><i></i>The bill keeps growing</div>
+    <div id="pb" class="chip"><i></i>The model changes without asking</div>
+    <div id="pc" class="chip"><i></i>Your data trains someone else's model</div>
+  </div>
+
+  <div id="s3" class="abs h-l" style="left:140px; top:360px; width:800px; color:var(--ink)"></div>
+  <svg id="loopSvg" class="abs" viewBox="0 0 820 820">
+    <circle cx="410" cy="410" r="270" fill="none" stroke="#dfe3f5" stroke-width="12" />
+    <circle id="arc" cx="410" cy="410" r="270" fill="none" stroke="url(#lg)" stroke-width="12" stroke-linecap="round" transform="rotate(-90 410 410)" />
+    <circle id="ldot" r="14" fill="#fff" stroke="#5145e5" stroke-width="7" />
+    <defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5145e5"/><stop offset=".55" stop-color="#8b5cf6"/><stop offset="1" stop-color="#ec4899"/></linearGradient></defs>
+  </svg>
+  <div id="loopCore" class="abs"><span>your</span><strong>owned model</strong></div>
+  <div id="nodes"></div>
+
+  <div id="s4" class="abs h-l" style="left:140px; top:380px; width:660px; color:var(--ink)"></div>
+  <div id="code" class="abs">
+    <header><span>app.py</span><span>Python</span></header>
+    <pre><div id="hl" class="abs" style="top:137px"></div><span style="position:relative">from openai import OpenAI
+
+client = OpenAI(
+    <span style="color:#fff">base_url="https://compintel-chi.vercel.app/api/v1",</span>
+    api_key=os.environ["COMPINTEL_KEY"],
+)
+r = client.chat.completions.create(model="gpt-5-mini", messages=msgs)</span></pre>
+  </div>
+
+  <div id="win" class="abs">
+    <div class="bar"><i></i><i></i><i></i><div class="url" id="url">compintel-chi.vercel.app/demo</div></div>
+    <div id="vp"><div id="shots"></div>
+      <div id="ripple" class="abs"></div>
+      <svg id="cursor" class="abs" viewBox="0 0 256 256"><path fill="#fff" stroke="#0a2540" stroke-width="14" stroke-linejoin="round" d="M220.49,207.8,207.8,220.49a12,12,0,0,1-17,0l-56.57-56.57L115,214.08l-.13.33A15.84,15.84,0,0,1,100.26,224l-.78,0a15.82,15.82,0,0,1-14.41-11L32.8,52.92A15.95,15.95,0,0,1,52.92,32.8L213,85.07a16,16,0,0,1,1.41,29.8l-.33.13-50.16,19.27,56.57,56.56A12,12,0,0,1,220.49,207.8Z"/></svg>
+      <div id="simTag" class="abs">Demo workspace: synthetic tickets, simulated models</div>
+    </div>
+  </div>
+  <div id="cap" class="abs"><div id="capNum"></div><div id="capTitle"></div><div id="capBar" class="abs"></div></div>
+
+  <div id="s6e" class="abs" style="left:240px; top:150px; font:600 22px GeistMono; letter-spacing:.08em; color:var(--indigo-l)">MEASURED ON REAL MODELS</div>
+  <div id="s6t" class="abs" style="left:240px; top:192px; font-size:54px; font-weight:600; letter-spacing:-0.035em; color:#e7ecf3">A 4B model you own beat a hosted API model.</div>
+  <div id="r0" class="bar-row" style="top:330px"><div class="bar-label"><span>Qwen3-4B, fine-tuned and owned</span><span class="v" id="v0">0.0%</span></div><div class="bar-track"><div class="bar-fill" id="f0" style="width:99%; background:linear-gradient(90deg,#5145e5,#8b5cf6,#ec4899)"></div></div></div>
+  <div id="r1" class="bar-row" style="top:480px"><div class="bar-label"><span>Gemini 3.1 Flash-Lite, hosted API</span><span class="v" id="v1">0.0%</span></div><div class="bar-track"><div class="bar-fill" id="f1" style="width:49.3%; background:#8ea0b8"></div></div></div>
+  <div id="r2" class="bar-row" style="top:630px"><div class="bar-label"><span>Same 4B model, before fine-tuning</span><span class="v" id="v2">0.0%</span></div><div class="bar-track"><div class="bar-fill" id="f2" style="width:19.3%; background:#4a5d74"></div></div></div>
+  <div id="foot" class="abs" style="left:240px; top:820px; width:1440px; font-size:24px; line-height:1.5; color:#8ea0b8">300 held-out support tickets, all six fields correct. Synthetic data from one generator: a best case. Real customer traffic is next.</div>
+
+  <div id="logo2" class="abs logo mask" style="top:330px"></div>
+  <div id="tag2" class="abs tag" style="top:480px">Own your intelligence.</div>
+  <div id="url2" class="abs" style="top:610px; width:100%; text-align:center; font:500 32px GeistMono; color:#e7ecf3">compintel-chi.vercel.app</div>
+  <div id="ask" class="abs" style="top:676px; width:100%; text-align:center; font-size:27px; color:#9fb0c7">Looking for design partners with one high-volume AI workflow.</div>
+  <div id="black" class="layer" style="background:#000"></div>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const clamp = (x) => Math.max(0, Math.min(1, x));
+const outCubic = (x) => 1 - Math.pow(1 - x, 3), inCubic = (x) => x * x * x;
+const inOut = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+const outExpo = (x) => (x >= 1 ? 1 : 1 - Math.pow(2, -10 * x));
+const outBack = (x) => { const c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); };
+const E = (t, a, b, f = outCubic) => f(clamp((t - a) / (b - a)));
+const lerp = (a, b, p) => a + (b - a) * p;
+function vis(el, o) { el.style.opacity = o; el.classList.toggle("hide", o < 0.002); }
+function show(el, t, a, b, c, d, { dy = 30, dyo = -20, dx = 0, dxo = 0, s0 = 1, so = 1, blur = 0, ease = outExpo } = {}) {
+  const i = E(t, a, b, ease), o = c == null ? 0 : E(t, c, d, inCubic);
+  vis(el, i * (1 - o));
+  el.style.transform = `translate(${(1 - i) * dx + o * dxo}px, ${(1 - i) * dy + o * dyo}px) scale(${lerp(s0, 1, i) * lerp(1, so, o)})`;
+  el.style.filter = blur ? `blur(${((1 - i) + o) * blur}px)` : "";
+}
+function words(el, text) { el.innerHTML = text.split("|").map((ln) => `<span class="line">${ln.split(" ").map((w) => `<span class="w">${w} </span>`).join("")}</span>`).join(""); return [...el.querySelectorAll(".w")]; }
+function rise(ws, t, a, step, c, d) { ws.forEach((w, k) => show(w, t, a + k * step, a + k * step + 0.5, c, d, { dy: 60, dyo: -30, blur: 6 })); }
+
+// Timeline (seconds), locked to the narration clips. VO starts are in build60.sh.
+const T = { intro: 0, problem: 2.6, solution: 12.9, code: 16.6, demo: 19.4, results: 36.4, close: 47.6, end: 54 };
+
+const P1 = words($("p1"), "Every AI feature you ship|runs on a model you rent.");
+P1.at(-1).classList.add("accent");
+const S3 = words($("s3"), "Turn your AI traffic|into a model you own.");
+S3.slice(-3).forEach((w) => w.classList.add("accent-d"));
+const S4 = words($("s4"), "Change one line.|Keep your SDK.");
+S4.slice(-3).forEach((w) => w.classList.add("accent-d"));
+
+const NODES = ["Capture", "Evaluate", "Train", "Gate", "Route", "Improve"], CX = 1370, CY = 540, R = 270, C = 2 * Math.PI * R;
+$("nodes").innerHTML = NODES.map((n, k) => { const a = (-90 + k * 60) * Math.PI / 180;
+  return `<div class="dot" id="d${k}" style="left:${CX + Math.cos(a) * R - 17}px; top:${CY + Math.sin(a) * R - 17}px"></div><div class="node" id="n${k}" style="left:${CX + Math.cos(a) * (R + 95)}px; top:${CY + Math.sin(a) * (R + 64) - 18}px">${n}</div>`; }).join("");
+$("arc").setAttribute("stroke-dasharray", `${C} ${C}`);
+
+// Product beats: [start, end, shot, focusX, focusY, zoom, label, title, url]
+const B = [
+  [19.4, 21.2, "00-demo-fresh", 1424, 330, 1.25, "01 CAPTURE", "Point your app at the gateway", "/demo"],
+  [21.2, 23.0, "03-trace", 900, 560, 1.75, "01 CAPTURE", "Redacted at the gateway", "/traces/19b7378e"],
+  [23.0, 24.85, "05-evalset", 1150, 470, 1.4, "02 EVALUATE", "Your traffic becomes an eval", "/evals/triage-eval-300"],
+  [24.85, 27.0, "06-demo-trained", 1820, 520, 1.75, "03 TRAIN", "A model you own", "/demo"],
+  [27.0, 29.5, "08-dashboard", 900, 380, 1.55, "04 ROUTE", "Production, with fallback", "/dashboard"],
+  [29.5, 31.6, "09-inbox", 1150, 420, 1.35, "05 IMPROVE", "Failures become corrections", "/inbox"],
+  [31.6, 34.5, "11-model-v2", 1640, 250, 1.6, "06 GATE", "Ships only if it's better", "/models/support-triage-v2"],
+  [34.5, 36.4, "11-model-v2", 1780, 120, 2.2, "07 OWN", "Export the weights", "/models/support-triage-v2"],
+];
+$("shots").innerHTML = B.map((b, k) => `<div class="shot" id="sh${k}"><img src="shots/${b[2]}.png" alt="" /></div>`).join("");
+const VW = 1520, VH = 950, S0 = VW / 2160;
+function cam(b, t) {
+  const [a, e, , fx, fy, Z] = b;
+  const z = lerp(1.04, Z, E(t, a + 0.1, a + 1.0, inOut)) * (1 + 0.04 * clamp((t - a) / (e - a)));
+  return { z, tx: Math.max(VW - VW * z, Math.min(0, VW / 2 - fx * S0 * z)), ty: Math.max(VH - VH * z, Math.min(0, VH / 2 - fy * S0 * z)) };
+}
+let lastCap = -1;
+
+function render(t) {
+  const dark = 1 - E(t, T.solution - 0.35, T.solution + 0.15, inOut) + E(t, T.results - 0.3, T.results + 0.2, inOut);
+  vis($("bgDark"), clamp(dark)); vis($("bgLight"), 1 - clamp(dark));
+  vis($("glow"), E(t, 0, 1.2) * (1 - E(t, 2.4, 3.2)) * 0.95 + E(t, T.close, T.close + 1.5) * 0.85 * (1 - E(t, T.end - 1, T.end)));
+  $("glow").style.transform = `scale(${lerp(0.8, 1.15, clamp(t / 3))})`;
+  const bi = E(t, T.solution - 0.2, T.solution + 0.9, outExpo), bo = E(t, T.results - 0.3, T.results + 0.2, inCubic);
+  vis($("band"), bi * (1 - bo));
+  $("band").style.transform = `translateX(${(1 - bi) * 400 - (t - T.solution) * 6}px) skewY(-8deg)`;
+
+  // Intro: wipe in, then zoom through into the problem
+  const li = E(t, 0.15, 1.2, outExpo), lo = E(t, 2.2, 2.9, inCubic);
+  vis($("logo1"), li * (1 - lo));
+  $("logo1").style.clipPath = `inset(0 ${100 - li * 100}% 0 0)`;
+  $("logo1").style.transform = `scale(${lerp(0.94, 1, li) * lerp(1, 2.6, lo)})`;
+  $("logo1").style.filter = `blur(${lo * 10}px)`;
+  show($("tag1"), t, 0.9, 1.6, 2.1, 2.6, { dy: 20 });
+
+  // Problem
+  rise(P1, t, T.problem + 0.15, 0.06, T.solution - 0.45, T.solution);
+  [["pa", 6.2], ["pb", 7.7], ["pc", 9.4]].forEach(([id, a]) => show($(id), t, a, a + 0.5, T.solution - 0.45, T.solution, { dy: 40, s0: 0.85, ease: outBack }));
+  const pz = 1 + 0.03 * clamp((t - T.problem) / 10);
+  $("p1").style.scale = pz;
+
+  // Solution loop
+  rise(S3, t, T.solution + 0.15, 0.06, T.code - 0.4, T.code);
+  const lo3 = E(t, T.solution + 0.2, T.solution + 0.7) * (1 - E(t, T.code - 0.4, T.code, inCubic));
+  vis($("loopSvg"), lo3);
+  $("loopSvg").style.transform = `rotate(${(1 - E(t, T.solution, T.solution + 1.6, outExpo)) * -40}deg) scale(${lerp(0.85, 1, E(t, T.solution, T.solution + 1.2, outExpo))})`;
+  $("arc").setAttribute("stroke-dashoffset", C * (1 - E(t, T.solution + 0.3, T.solution + 2.3, inOut)));
+  const ang = (-90 + 360 * (((t - T.solution - 0.3) / 2) % 1)) * Math.PI / 180;
+  $("ldot").setAttribute("cx", 410 + Math.cos(ang) * R); $("ldot").setAttribute("cy", 410 + Math.sin(ang) * R);
+  vis($("ldot"), t > T.solution + 0.3 ? lo3 : 0);
+  NODES.forEach((_, k) => { const a = T.solution + 0.4 + k * 0.32;
+    show($("d" + k), t, a, a + 0.35, T.code - 0.4, T.code, { dy: 0, s0: 0.2, ease: outBack });
+    show($("n" + k), t, a + 0.05, a + 0.5, T.code - 0.4, T.code, { dy: 14 }); });
+  show($("loopCore"), t, T.solution + 2.2, T.solution + 2.8, T.code - 0.4, T.code, { dy: 0, s0: 0.6, ease: outBack });
+
+  // Code
+  rise(S4, t, T.code + 0.1, 0.06, T.demo - 0.4, T.demo);
+  show($("code"), t, T.code + 0.1, T.code + 0.8, T.demo - 0.4, T.demo, { dy: 0, dx: 260, dxo: -200, blur: 10 });
+  $("hl").style.transform = `scaleX(${E(t, T.code + 0.7, T.code + 1.3, inOut)})`;
+
+  // Product
+  const wi = E(t, T.demo - 0.15, T.demo + 0.55, outExpo), wo = E(t, T.results - 0.45, T.results, inCubic);
+  vis($("win"), wi * (1 - wo));
+  $("win").style.transform = `translate(${(1 - wi) * 300 - wo * 260}px, ${(1 - wi) * 40}px) scale(${lerp(0.94, 1, wi)})`;
+  $("win").style.filter = `blur(${((1 - wi) + wo) * 8}px)`;
+  let cur = B.findIndex((b) => t >= b[0] && t < b[1]); if (t < B[0][0]) cur = 0; if (cur < 0) cur = B.length - 1;
+  B.forEach((b, k) => {
+    const el = $("sh" + k), img = el.firstChild;
+    // Whip pan: incoming slides in from the right with motion blur, outgoing exits left.
+    const inP = k === 0 ? 1 : E(t, b[0] - 0.12, b[0] + 0.28, outExpo);
+    const outP = k === B.length - 1 ? 0 : E(t, b[1] - 0.12, b[1] + 0.28, outExpo);
+    const visible = inP > 0.001 && outP < 0.999;
+    el.style.visibility = visible ? "visible" : "hidden";
+    const x = (1 - inP) * VW * 0.6 - outP * VW * 0.6;
+    const v = Math.abs((1 - inP) * (inP > 0 ? 1 : 0)) + outP * (1 - outP) * 4;
+    el.style.transform = `translateX(${x}px)`;
+    el.style.opacity = 1 - outP * 0.6;
+    el.style.filter = visible ? `blur(${Math.min(14, (1 - inP) * 16 + outP * (1 - outP) * 30)}px)` : "";
+    el.style.zIndex = k;
+    const c = cam(b, Math.min(t, b[1] + 0.3));
+    img.style.transform = `translate(${c.tx}px, ${c.ty}px) scale(${c.z})`;
+  });
+  $("url").textContent = "compintel-chi.vercel.app" + B[cur][8];
+  vis($("simTag"), wi * (1 - wo));
+  const ci = E(t, T.demo + 0.2, T.demo + 0.8, outExpo);
+  vis($("cap"), ci * (1 - wo));
+  $("cap").style.transform = `translate(${(1 - ci) * -80 - wo * 120}px, 0)`;
+  if (cur !== lastCap) { $("capNum").textContent = B[cur][6]; $("capTitle").textContent = B[cur][7]; lastCap = cur; }
+  const sw = cur === 0 ? 1 : E(t, B[cur][0], B[cur][0] + 0.35, outExpo);
+  $("capTitle").style.opacity = sw; $("capTitle").style.transform = `translateY(${(1 - sw) * 22}px)`;
+  $("capNum").style.opacity = sw;
+  $("capBar").style.transform = `scaleX(${clamp((t - B[cur][0]) / (B[cur][1] - B[cur][0]))})`;
+
+  // Cursor: click Run (beat 0), click Export weights (beat 7)
+  let cx = -200, cy = -200, on = 0, press = false, rip = -1;
+  const scr = (b, ix, iy) => { const c = cam(b, t); return [c.tx + ix * S0 * c.z, c.ty + iy * S0 * c.z]; };
+  if (t >= B[0][0] && t < B[0][1]) { const [x1, y1] = scr(B[0], 1424, 330), p = E(t, B[0][0] + 0.2, B[0][0] + 1.0, inOut);
+    cx = lerp(900, x1, p); cy = lerp(780, y1, p); on = E(t, B[0][0], B[0][0] + 0.2) * (1 - E(t, B[0][1] - 0.15, B[0][1])); press = t > B[0][0] + 1.1 && t < B[0][0] + 1.3; rip = (t - B[0][0] - 1.1) / 0.5; }
+  if (t >= B[7][0] && t < B[7][1]) { const [x1, y1] = scr(B[7], 1780, 114), p = E(t, B[7][0] + 0.15, B[7][0] + 0.85, inOut);
+    cx = lerp(700, x1, p); cy = lerp(700, y1, p); on = E(t, B[7][0], B[7][0] + 0.2) * (1 - E(t, B[7][1] - 0.2, B[7][1])); press = t > B[7][0] + 0.95 && t < B[7][0] + 1.15; rip = (t - B[7][0] - 0.95) / 0.5; }
+  vis($("cursor"), on); $("cursor").style.transform = `translate(${cx - 4}px, ${cy - 4}px) scale(${press ? 0.85 : 1})`;
+  const rp = clamp(rip); vis($("ripple"), rip >= 0 && rip <= 1 ? (1 - rp) * on : 0);
+  $("ripple").style.transform = `translate(${cx}px, ${cy}px) scale(${lerp(0.2, 1.5, outCubic(rp))})`;
+
+  // Results (bars land on the narration: "ninety-nine percent", then "forty-nine")
+  show($("s6e"), t, T.results + 0.2, T.results + 0.7, T.close - 0.4, T.close, { dy: 16 });
+  show($("s6t"), t, T.results + 0.35, T.results + 0.95, T.close - 0.4, T.close, { dy: 30, blur: 6 });
+  [["r0", "f0", "v0", 99.0, T.results + 1.0, T.results + 4.6], ["r1", "f1", "v1", 49.3, T.results + 5.4, T.results + 7.4], ["r2", "f2", "v2", 19.3, T.results + 7.6, T.results + 8.6]].forEach(([r, f, v, val, a, land]) => {
+    show($(r), t, a - 0.2, a + 0.4, T.close - 0.4, T.close, { dy: 30, blur: 6 });
+    const p = E(t, a, land, inOut);
+    $(f).style.transform = `scaleX(${p})`; $(v).textContent = (val * p).toFixed(1) + "%";
+    $(v).style.display = "inline-block"; $(v).style.transform = `scale(${1 + 0.12 * Math.sin(Math.PI * E(t, land - 0.05, land + 0.35, (x) => x))})`;
+  });
+  show($("foot"), t, T.results + 8.4, T.results + 9.0, T.close - 0.4, T.close, { dy: 16 });
+
+  // Close
+  const lc = E(t, T.close + 0.1, T.close + 1.2, outExpo);
+  vis($("logo2"), lc); $("logo2").style.clipPath = `inset(0 ${100 - lc * 100}% 0 0)`;
+  $("logo2").style.transform = `scale(${lerp(1.08, 1, lc)})`;
+  show($("tag2"), t, T.close + 1.2, T.close + 1.8, null, null, { dy: 20 });
+  show($("url2"), t, T.close + 2.1, T.close + 2.7, null, null, { dy: 20 });
+  show($("ask"), t, T.close + 2.6, T.close + 3.2, null, null, { dy: 20 });
+  vis($("black"), E(t, T.end - 0.9, T.end, inOut));
+}
+window.render = render; window.DURATION = T.end;
+render(Number(new URLSearchParams(location.search).get("t") || 0));
+</script>
+</body>
+</html>

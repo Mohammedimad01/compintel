@@ -1,4 +1,16 @@
-# Compintel pitch video: voice-over script
+# Compintel pitch videos
+
+| File | Length | Audio | Built by |
+|---|---|---|---|
+| `compintel-pitch-60s.mp4` | **0:54** | Narration (Kokoro-82M, voice `af_heart`, synthetic) + subtle transition sounds | `bash demo/video/build60.sh` (scene60.html) |
+| `compintel-pitch.mp4` | 1:50 | None (record your own, script below) | `node demo/video/render.cjs` (scene.html) |
+
+The 54-second cut's narration is a synthetic voice (open-source Kokoro, Apache-2.0). To swap in your own voice,
+record the 13 lines in `tts.py` as `vo/<key>.wav` and re-run `build60.sh`.
+
+---
+
+## Long version (1:50): voice-over script
 
 Video: `compintel-pitch.mp4`, 1920×1080, 30 fps, 1:50, no audio track. Record this in your own voice: a founder
 talking reads as genuine; synthetic narration reads as AI. Speak at a relaxed pace (about 2.5 words per second).
