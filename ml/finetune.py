@@ -40,6 +40,9 @@ p.add_argument("--seed", type=int, default=42)
 a = p.parse_args()
 
 random.seed(a.seed); torch.manual_seed(a.seed)
+if not torch.cuda.is_available() and not a.cpu_test:
+    raise SystemExit("No GPU found. In Colab: Runtime -> Change runtime type -> T4 GPU -> Save, then run again. "
+                     "(Running the full job on CPU would take many hours; use --cpu-test only for a smoke test.)")
 cuda = torch.cuda.is_available() and not a.cpu_test
 dev = "cuda" if cuda else "cpu"
 if a.dtype == "auto":
