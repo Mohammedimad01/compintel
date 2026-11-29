@@ -27,7 +27,7 @@ export function JobTicker({ active }: { active: number }) {
   }, [state.active, router]);
   if (state.active <= 0) return null;
   return (
-    <div className="flex items-center gap-2 rounded-md bg-[var(--color-accent-soft)] px-3 py-1.5 text-xs text-[var(--color-accent)]">
+    <div role="status" className="flex items-center gap-2 rounded-lg bg-[var(--color-accent-soft)] px-3 py-1.5 text-xs font-medium text-[var(--color-accent)]">
       <span className="inline-block h-2 w-2 animate-pulse rounded-full bg-[var(--color-accent)]" />
       {state.active} job{state.active === 1 ? "" : "s"} running{state.last ? ` · ${state.last}` : ""}
     </div>
@@ -39,7 +39,7 @@ export function Submit({ children, variant, size, className, confirm, name, valu
   return (
     <Button type="submit" name={name} value={value} variant={variant} size={size} className={className} disabled={pending}
       onClick={(e) => { if (confirm && !window.confirm(confirm)) e.preventDefault(); }}>
-      {pending ? "Working…" : children}
+      {pending ? "Working..." : children}
     </Button>
   );
 }

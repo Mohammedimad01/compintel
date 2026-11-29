@@ -1,41 +1,100 @@
 @import "tailwindcss";
 
-@theme {
-  --color-bg: #f7f7f5;
-  --color-panel: #ffffff;
-  --color-ink: #16181d;
-  --color-muted: #6b7079;
-  --color-line: #e6e6e1;
-  --color-accent: #0f766e;
-  --color-accent-soft: #e6f4f2;
-  --color-warn: #b45309;
-  --color-warn-soft: #fef3c7;
-  --color-bad: #b91c1c;
-  --color-bad-soft: #fee2e2;
-  --color-good: #15803d;
-  --color-good-soft: #dcfce7;
-  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Inter, sans-serif;
-  --font-mono: ui-monospace, "SF Mono", Menlo, monospace;
+/* Fonts come from the `geist` package via next/font (layout.tsx sets --font-geist-*). */
+@theme inline {
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, "SF Mono", Menlo, monospace;
 }
 
+/* Colour tokens. Light is the base; dark applies when the user picks it (data-theme="dark") or when the
+   system is dark and the user has not forced light. One accent (teal) everywhere. */
+@theme {
+  --color-bg: #f5f6f8;
+  --color-panel: #fcfcfd;
+  --color-panel-2: #eff1f4;
+  --color-ink: #12151a;
+  --color-muted: #5b626d;
+  --color-line: #e2e5ea;
+  --color-line-strong: #cdd2d9;
+  --color-accent: #0b7a6e;
+  --color-accent-soft: #e2f2ef;
+  --color-on-accent: #fcfcfd;
+  --color-warn: #9a5a06;
+  --color-warn-soft: #fbf0db;
+  --color-bad: #b42323;
+  --color-bad-soft: #fbe5e5;
+  --color-good: #15803d;
+  --color-good-soft: #def5e6;
+  --shadow-tint: 220 20% 20%;
+}
+
+:root[data-theme="dark"] {
+  --color-bg: #0b0d10;
+  --color-panel: #121519;
+  --color-panel-2: #181c21;
+  --color-ink: #e8eaed;
+  --color-muted: #99a0aa;
+  --color-line: #242930;
+  --color-line-strong: #333a43;
+  --color-accent: #3cc9b8;
+  --color-accent-soft: #0f2a27;
+  --color-on-accent: #04201c;
+  --color-warn: #f2b54a;
+  --color-warn-soft: #2e2208;
+  --color-bad: #f07a7a;
+  --color-bad-soft: #351414;
+  --color-good: #5bd68a;
+  --color-good-soft: #0f2a1a;
+  --shadow-tint: 220 40% 2%;
+  color-scheme: dark;
+}
 @media (prefers-color-scheme: dark) {
-  :root {
-    --color-bg: #0f1114;
-    --color-panel: #171a1f;
-    --color-ink: #e8e9eb;
-    --color-muted: #9aa0a8;
-    --color-line: #2a2e35;
-    --color-accent: #2dd4bf;
-    --color-accent-soft: #10302d;
-    --color-warn: #fbbf24;
-    --color-warn-soft: #3a2a0a;
-    --color-bad: #f87171;
-    --color-bad-soft: #3b1414;
-    --color-good: #4ade80;
-    --color-good-soft: #0f2e1a;
+  :root:not([data-theme="light"]) {
+    --color-bg: #0b0d10;
+    --color-panel: #121519;
+    --color-panel-2: #181c21;
+    --color-ink: #e8eaed;
+    --color-muted: #99a0aa;
+    --color-line: #242930;
+    --color-line-strong: #333a43;
+    --color-accent: #3cc9b8;
+    --color-accent-soft: #0f2a27;
+    --color-on-accent: #04201c;
+    --color-warn: #f2b54a;
+    --color-warn-soft: #2e2208;
+    --color-bad: #f07a7a;
+    --color-bad-soft: #351414;
+    --color-good: #5bd68a;
+    --color-good-soft: #0f2a1a;
+    --shadow-tint: 220 40% 2%;
+    color-scheme: dark;
   }
 }
 
-body { background: var(--color-bg); color: var(--color-ink); font-family: var(--font-sans); }
-pre, code { font-family: var(--font-mono); }
+html { background: var(--color-bg); }
+body {
+  background: var(--color-bg);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-feature-settings: "ss01", "cv11";
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+pre, code, kbd { font-family: var(--font-mono); }
 .num { font-variant-numeric: tabular-nums; }
+::selection { background: var(--color-accent-soft); color: var(--color-ink); }
+
+/* Theme-specific assets (real screenshots in light and dark). */
+.only-dark { display: none; }
+:root[data-theme="dark"] .only-dark { display: block; }
+:root[data-theme="dark"] .only-light { display: none; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .only-dark { display: block; }
+  :root:not([data-theme="light"]) .only-light { display: none; }
+}
+
+.shadow-soft { box-shadow: 0 1px 2px hsl(var(--shadow-tint) / 0.06), 0 8px 24px -12px hsl(var(--shadow-tint) / 0.18); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+}

@@ -42,7 +42,7 @@ test("capture through the gateway, give feedback, and run the first demo steps",
 
   await page.goto("/demo");
   for (const step of ["1 · Capture", "2 · Evaluate", "3 · Train"]) {
-    const card = page.locator("div.rounded-lg", { hasText: step }).first();
+    const card = page.locator("div.rounded-xl", { hasText: step }).first();
     await card.getByRole("button", { name: /^Run/ }).click();
     await expect(card.getByText("✓")).toBeVisible({ timeout: 60_000 });
   }
