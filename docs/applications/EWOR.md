@@ -56,18 +56,25 @@ if you worked on the idea before then].
 
 ## Pitch yourself (video link, required)
 
-EWOR wants to see **you**, not the product. Record a 60 to 90 second Loom or unlisted YouTube video, talking to
-the camera, with the screen share optional. Suggested beats:
+EWOR wants to see **you**, not the product. Record about 90 seconds (≈230 words) on Loom (camera bubble +
+screen share) or as an unlisted YouTube video. Title: "Mohammed Imad Thotan · Compintel · EWOR".
 
-1. (10s) "I'm [name], building Compintel. [One line on your background.]"
-2. (15s) The problem: "Every AI feature a company ships runs on a model it rents: the bill grows, the model
-   changes without warning, and their data never becomes an asset they keep."
-3. (20s) What you built: "Compintel turns that traffic into evals and training data, fine-tunes a smaller
-   model they own, and only ships a new version if it beats the old one." Show the live demo for 10 seconds.
-4. (15s) Proof: "On 300 held-out tickets, a 4B model I fine-tuned on a free GPU scored 99% against 49% for a
-   hosted API model. It's synthetic data, so it's a best case; real customer traffic is next."
-5. (15s) Why you, and what you want from EWOR: [your reason; e.g. intros to the first design partners and
-   help with the pre-seed round].
+| Time | Shot | Say |
+|---|---|---|
+| 0:00–0:10 | **Face to camera**, smile, pause one beat before speaking | "Hi, I'm Mohammed Imad Thotan, founder of Compintel. Every company shipping AI today is renting its intelligence. I'm building the way to own it." |
+| 0:10–0:25 | Face | "When a company ships an AI feature, every request goes to a model it doesn't control. The bill grows with every customer. The provider changes the model without asking. And every correction their team makes improves someone else's model." |
+| 0:25–0:47 | **Screen**: compintel-chi.vercel.app → *Open live demo* → scroll the 7 steps → stop on the scoreboard | "Compintel fixes that with one line of code. Teams point their OpenAI calls at our gateway. We turn that traffic into evals and training data, fine-tune a small open model they own, and route requests to it. A new version ships only if it beats the old one on their own eval." |
+| 0:47–1:05 | Screen: landing page *Results* section (99.0 / 49.3 / 19.3), then back to face | "And it works. I fine-tuned a four-billion-parameter open model on a free GPU. On three hundred held-out support tickets it scored ninety-nine percent; a hosted API model scored forty-nine. The data is synthetic, so that's a best case, but the product is live today, end to end." |
+| 1:05–1:15 | **Face** | "[WHY YOU: one true, specific sentence, e.g. what you built before, or where you saw this problem first-hand.] I took Compintel from idea to a live, tested product with a real benchmark in [X] days." |
+| 1:15–1:30 | Face, slow down, end on a smile | "Next: real company traffic. Twenty customer interviews, three pilots on real logs, and a first paying customer. EWOR's network would get me to those design partners faster. I'm Mohammed, this is Compintel, and I want every company to own its intelligence." |
+
+**Filming checklist**
+
+- Landscape, 1080p, camera at eye level, a window in front of you (not behind), quiet room, wired or AirPods mic.
+- Plain background, simple dark top. Look into the lens, not at the screen.
+- Don't read: put the six lines as bullet cues beside the lens. Speak a little slower than feels natural.
+- Do 3 takes, keep the most natural one (energy beats polish). No music.
+- Before recording: open the live demo and reset it, so the screen share starts clean.
 
 The 54-second product video (`/video/compintel-demo.mp4`) is a good supporting link in "anything else", not a
 replacement for this one.
